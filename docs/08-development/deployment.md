@@ -198,6 +198,9 @@ The endpoint should verify:
 
 Health checks support automated deployment verification.
 
+`GET /ping` answers from the process alone, without the database. It is the one
+to poll: the host's health check and the uptime monitor call it (§17.4).
+
 ---
 
 # 13. Backup Strategy
@@ -301,11 +304,11 @@ Render service.
 The live API service was not created from the blueprint either. It was made by
 hand in the dashboard, and differs from the file in three ways that matter:
 
-| | Blueprint | Live service (checked 27.10.2026) |
+| | Blueprint | Live service (checked 26.12.2026) |
 | --- | --- | --- |
 | Name | `quix-api` | `ls-backend` |
 | Region | `ohio`, next to the database | `oregon` — every query crosses the continent (§17.6) |
-| Health check | `/health` | none: set it under Settings → Health Checks |
+| Health check | `/ping` | `/health`: change it under Settings → Health Checks once `/ping` is live (§17.4) |
 
 Without a health check Render cannot tell a container that boots but never
 answers from a healthy one, and switches traffic to it anyway. The region
@@ -450,8 +453,24 @@ next request pays roughly 50 seconds of start-up. Two consequences:
   for thirty seconds (`REMOVE_DEMO_TRANSACTION` in `src/demo/demo.service.ts`),
   which can go back to the default once the instance stops sleeping.
 
-A paid instance removes all three. Before a live demonstration, send one
-request a few minutes ahead to wake the service.
+A paid instance removes all three. Without one, an outside monitor keeps the
+instance awake through the day:
+
+1. **Render → `ls-backend` → Settings → Health Checks → `/ping`.** Render polls
+   this path every five seconds while the instance is up. On `/health` each poll
+   is a query, so Neon would never scale to zero: 0.25 CU for some 19 hours a day
+   is about 145 CU-hours a month against the free plan's 100, and past the
+   allowance Neon suspends the database until the next month.
+2. **cron-job.org → `https://api.learn-ls.com/ping`**, every ten minutes from
+   07:00 to 23:59 Kyiv time (`*/10 7-23 * * *`). The first call of the morning
+   pays the cold start and may be reported as a timeout; the instance is awake
+   for the next one.
+
+**Why not around the clock.** Render gives a workspace 750 free instance hours a
+month, shared by every free service in it, and suspends all of them when they run
+out. One instance that never sleeps takes 744 in a 31-day month, and the
+workspace holds a second free service. The daytime schedule, with the hourly job
+waking the API at night (§17.7), comes to about 600.
 
 ## 17.4b The session cookie
 
@@ -573,8 +592,9 @@ more under load, and are occasionally dropped; the windows involved — 24 hours
 7 days — make that irrelevant. GitHub disables schedules in a repository with
 no activity for 60 days; re-enable the workflow on the Actions tab. An hourly
 request does not keep the instance awake: Render stops it after 15 idle
-minutes, so each run usually pays a cold start, which the workflow's 90-second
-timeout and retries allow for.
+minutes, so a run at night usually pays a cold start, which the workflow's
+90-second timeout and retries allow for. By day the monitor in §17.4 does that
+job; GitHub's schedule is too loose for a fifteen-minute window.
 
 
 ## 17.7a Owner Alerts

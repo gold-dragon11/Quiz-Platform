@@ -236,9 +236,10 @@ failures only, and a correct password or a password reset clears them:
   quarter of an hour of failures costs nothing. A second instance would need
   a shared store. Off, like the limiter, when `THROTTLE_ENABLED` is off.
 
-`GET /health` is exempt via `@SkipThrottle({ default: true, address: true })`.
-A bare `@SkipThrottle()` skips only `default`. The hosting platform polls the
-endpoint on a fixed schedule, and a 429 would read as an unhealthy instance.
+`GET /health` and `GET /ping` are exempt via
+`@SkipThrottle({ default: true, address: true })`. A bare `@SkipThrottle()`
+skips only `default`. The hosting platform polls `/ping` every five seconds, and
+a 429 would read as an unhealthy instance.
 
 ## What the tests hold
 

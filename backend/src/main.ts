@@ -11,6 +11,7 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { AppConfig } from './config/configuration';
 import { LiveSocketAdapter } from './duels/live/live-socket.adapter';
+import { UNPREFIXED_ROUTES } from './health/unprefixed-routes';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -66,7 +67,7 @@ async function bootstrap(): Promise<void> {
   app.useGlobalInterceptors(new LoggingInterceptor());
 
   app.setGlobalPrefix('api/v1', {
-    exclude: ['health'],
+    exclude: UNPREFIXED_ROUTES,
   });
 
   const port = configService.get('port', { infer: true });
