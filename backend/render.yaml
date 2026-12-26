@@ -28,9 +28,11 @@ services:
     dockerContext: .
     plan: free
     region: ohio
-    # Excluded from the API prefix in main.ts, and exempt from rate limiting,
-    # so a frequent probe can never be rejected as abuse.
-    healthCheckPath: /health
+    # Polled every five seconds, so not /health: that one queries the database
+    # and would keep Neon awake for as long as the instance is
+    # (docs/08-development/deployment.md §17.4). Excluded from the API prefix
+    # and exempt from rate limiting.
+    healthCheckPath: /ping
     envVars:
       - key: NODE_ENV
         value: production

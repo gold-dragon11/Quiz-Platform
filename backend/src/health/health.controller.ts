@@ -3,9 +3,10 @@ import { SkipThrottle } from '@nestjs/throttler';
 import { HealthService, HealthStatus } from './health.service';
 
 /**
- * Exempt from rate limiting. The hosting platform polls this endpoint on a
- * fixed schedule to decide whether the instance is alive; a 429 would read as
- * an unhealthy instance and could take a healthy deployment out of rotation.
+ * Reports the process and the database. Every call runs a query, so it is for
+ * a person or a deploy check, not for polling: that is GET /ping.
+ *
+ * Exempt from rate limiting: a 429 would read as an unhealthy instance.
  */
 // Both named limits: a bare @SkipThrottle() skips only `default`.
 @SkipThrottle({ default: true, address: true })
