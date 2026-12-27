@@ -20,11 +20,13 @@ export interface UpdateProfilePayload {
  * screen shows. Language and theme are on the record too, but the screen does
  * not offer them (see SettingsPage).
  */
-export interface EmailSettings {
+export interface SettingsSwitches {
   /** Homework set and deadlines (decision 25); on by default. */
   assignmentEmailsEnabled: boolean;
   /** The afternoon «mistakes are waiting» email (decision 48); off by default. */
   mistakeEmailsEnabled: boolean;
+  /** Tutors see a summary of the learner's own practice (decisions 04, 16); on by default. */
+  shareSelfStudyWithTutors: boolean;
 }
 
 /**

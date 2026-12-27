@@ -1,7 +1,7 @@
 import { useCurrentUser } from '@/shared/hooks/use-current-user';
 import { isApiError } from '@/shared/utils/apply-api-error';
 import { toast } from '@/stores/toast-store';
-import { useEmailSettings, useUpdateEmailSettings } from '@/features/user/hooks/use-email-settings';
+import { useSettingsSwitches, useUpdateSettingsSwitches } from '@/features/user/hooks/use-settings-switches';
 
 /**
  * One line under «Що далі» on a result with mistakes on the ladder: the
@@ -16,8 +16,8 @@ import { useEmailSettings, useUpdateEmailSettings } from '@/features/user/hooks/
 export function MistakeEmailOffer(): React.JSX.Element | null {
   const { data: user } = useCurrentUser();
   const allowed = Boolean(user && !user.isDemo);
-  const settings = useEmailSettings(allowed);
-  const update = useUpdateEmailSettings();
+  const settings = useSettingsSwitches(allowed);
+  const update = useUpdateSettingsSwitches();
 
   if (!allowed || !settings.data) {
     return null;

@@ -3,7 +3,7 @@ import type {
   ChangePasswordPayload,
   PublicProfile,
   StudyView,
-  EmailSettings,
+  SettingsSwitches,
   UpdateProfilePayload,
 } from '@/features/user/types/user.types';
 
@@ -52,21 +52,23 @@ export const userApi = {
     return data;
   },
 
-  /** GET /users/me/settings — read for the two email switches (docs §11). */
-  async getEmailSettings(): Promise<EmailSettings> {
-    const { data } = await apiClient.get<EmailSettings>('/users/me/settings');
+  /** GET /users/me/settings — read for the switches the screen shows (docs §11). */
+  async getSettingsSwitches(): Promise<SettingsSwitches> {
+    const { data } = await apiClient.get<SettingsSwitches>('/users/me/settings');
     return {
       assignmentEmailsEnabled: data.assignmentEmailsEnabled,
       mistakeEmailsEnabled: data.mistakeEmailsEnabled,
+      shareSelfStudyWithTutors: data.shareSelfStudyWithTutors,
     };
   },
 
-  /** PATCH /users/me/settings — one or both email switches (docs §11). */
-  async updateEmailSettings(patch: Partial<EmailSettings>): Promise<EmailSettings> {
-    const { data } = await apiClient.patch<EmailSettings>('/users/me/settings', patch);
+  /** PATCH /users/me/settings — one or more of the switches (docs §11). */
+  async updateSettingsSwitches(patch: Partial<SettingsSwitches>): Promise<SettingsSwitches> {
+    const { data } = await apiClient.patch<SettingsSwitches>('/users/me/settings', patch);
     return {
       assignmentEmailsEnabled: data.assignmentEmailsEnabled,
       mistakeEmailsEnabled: data.mistakeEmailsEnabled,
+      shareSelfStudyWithTutors: data.shareSelfStudyWithTutors,
     };
   },
 
