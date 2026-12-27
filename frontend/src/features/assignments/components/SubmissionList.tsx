@@ -3,7 +3,8 @@ import { ROUTES } from '@/shared/constants/routes';
 import { Alert } from '@/shared/ui/Alert';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Skeleton } from '@/shared/ui/Skeleton';
-import { formatPercent, formatShortDate } from '@/shared/utils/format';
+import { formatShortDate } from '@/shared/utils/format';
+import { Mark } from '@/features/assignments/components/Mark';
 import { useSubmissions } from '@/features/assignments/hooks/use-assignments';
 import type { SubmissionRow } from '@/features/assignments/types/review.types';
 
@@ -91,32 +92,8 @@ export function SubmissionList({
             </div>
 
             <div className="shrink-0 text-right">
-              {row.score && row.score.maxTestPoints !== null ? (
-                // A mock is read the exam's way: the 100–200 score, or the
-                // test points when the threshold was not reached.
-                <>
-                  <p className="text-text-primary font-display text-xl lining-nums">
-                    {row.score.scaledScore ?? row.score.testPoints}
-                    {row.score.scaledScore === null && (
-                      <span className="text-text-muted text-sm font-normal">/{row.score.maxTestPoints}</span>
-                    )}
-                  </p>
-                  <p className="text-text-muted mt-1 text-xs">
-                    {row.score.scaledScore === null
-                      ? 'поріг не подолано'
-                      : `${row.score.testPoints} з ${row.score.maxTestPoints} балів`}
-                  </p>
-                </>
-              ) : row.score ? (
-                <>
-                  <p className="text-text-primary font-display text-xl lining-nums">
-                    {row.score.correctAnswers}
-                    <span className="text-text-muted text-sm font-normal">/{row.score.totalQuestions}</span>
-                  </p>
-                  <p className="text-text-muted mt-1 text-xs">{formatPercent(row.score.accuracy)}</p>
-                </>
-              ) : // Nothing to show yet, and the row already says so («не розпочато»).
-              null}
+              {/* Nothing to show yet, and the row already says so («не розпочато»). */}
+              {row.score && <Mark mark={row.score} />}
             </div>
           </Link>
         </li>

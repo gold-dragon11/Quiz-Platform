@@ -79,7 +79,7 @@ XPTransaction (1)
 | startedAt | DateTime | Yes | Quiz start time |
 | expiresAt | DateTime | No | Timer deadline; set at creation when the timer is enabled (60s × questionCount), null otherwise |
 | completedAt | DateTime | No | Quiz completion time |
-| durationSeconds | Integer | No | Total session duration (server-computed at completion) |
+| durationSeconds | Integer | No | Time worked, computed by the server at completion: up to the deadline when there is a timer; otherwise the gaps between answers added up, each counted as ten minutes at most, so a test left open overnight is not a night of work. A duel keeps its wall time, which decides the winner |
 | nmtBlock | String | No | Slug of the joint NMT block a mock sitting belongs to (docs/02-domain/nmt-paper.md §8); null otherwise |
 | createdAt | DateTime | Yes | Creation timestamp |
 

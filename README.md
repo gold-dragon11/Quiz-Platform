@@ -183,9 +183,9 @@ takes about a minute locally.
 ## Tests
 
 ```bash
-cd backend  && npm test          # 97 unit tests
-cd backend  && npm run test:e2e  # 933 tests, 44 suites — needs a migrated, seeded database
-cd frontend && npm test          # 179 component tests (jsdom, API mocked with MSW)
+cd backend  && npm test          # 127 unit tests
+cd backend  && npm run test:e2e  # 936 tests, 44 suites — needs a migrated, seeded database
+cd frontend && npm test          # 183 component tests (jsdom, API mocked with MSW)
 ```
 
 The end-to-end suite runs against a real database and a real HTTP server: it

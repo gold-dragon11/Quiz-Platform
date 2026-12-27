@@ -17,7 +17,9 @@ import { UpdateAssignmentDto } from '../dto/update-assignment.dto';
 import {
   AssignmentRow,
   AssignmentsRepository,
+  StudentRun,
 } from '../repositories/assignments.repository';
+import { pickScoredRun } from '../scored-run';
 import {
   AssignmentStatus,
   MockExamSummary,
@@ -178,13 +180,13 @@ export class AssignmentsService {
   async listForStudent(studentId: string): Promise<StudentAssignment[]> {
     const assignments =
       await this.assignmentsRepository.listForStudent(studentId);
-    const sessions = await this.assignmentsRepository.completedSessions(
+    const runs = await this.assignmentsRepository.completedRuns(
       assignments.map((one) => one.id),
       studentId,
     );
 
     return assignments.map((assignment) =>
-      this.toStudentAssignment(assignment, sessions.get(assignment.id)),
+      this.toStudentAssignment(assignment, runs.get(assignment.id)),
     );
   }
 
@@ -216,11 +218,11 @@ export class AssignmentsService {
       throw new ConflictException(NOT_OPEN_YET_MESSAGE);
     }
 
-    const completed = await this.assignmentsRepository.completedSessions(
+    const completed = await this.assignmentsRepository.completedRuns(
       [assignmentId],
       studentId,
     );
-    const used = completed.get(assignmentId)?.attempts ?? 0;
+    const used = completed.get(assignmentId)?.length ?? 0;
     if (used >= assignment.attemptsAllowed) {
       throw new ConflictException(NO_ATTEMPTS_LEFT_MESSAGE);
     }
@@ -249,12 +251,12 @@ export class AssignmentsService {
       throw new NotFoundException(ASSIGNMENT_NOT_FOUND_MESSAGE);
     }
 
-    const sessions = await this.assignmentsRepository.completedSessions(
+    const runs = await this.assignmentsRepository.completedRuns(
       [assignmentId],
       studentId,
     );
 
-    return this.toStudentAssignment(assignment, sessions.get(assignmentId));
+    return this.toStudentAssignment(assignment, runs.get(assignmentId));
   }
 
   // ----------------------------------------------------------------- shared
@@ -347,10 +349,12 @@ export class AssignmentsService {
 
   private toStudentAssignment(
     assignment: AssignmentRow,
-    completed?: { attempts: number; firstCompletedAt: Date },
+    runs: StudentRun[] = [],
   ): StudentAssignment {
+    const [first] = runs;
+    const scored = pickScoredRun(runs, assignment.scoredAttempt);
     const now = Date.now();
-    const status: AssignmentStatus = completed
+    const status: AssignmentStatus = first
       ? 'SUBMITTED'
       : assignment.openAt && assignment.openAt.getTime() > now
         ? 'SCHEDULED'
@@ -370,11 +374,24 @@ export class AssignmentsService {
       questionCount: assignment._count.questions,
       mockExam: this.mockExamOf(assignment),
       attemptsAllowed: assignment.attemptsAllowed,
-      attemptsUsed: completed?.attempts ?? 0,
+      attemptsUsed: runs.length,
+      scoredAttempt: assignment.scoredAttempt,
       status,
-      late: completed
-        ? completed.firstCompletedAt.getTime() > assignment.dueAt.getTime()
+      // Of the attempt that counts, as the teacher's list has it.
+      late: scored
+        ? scored.completedAt.getTime() > assignment.dueAt.getTime()
         : false,
+      result: scored
+        ? {
+            sessionId: scored.sessionId,
+            correctAnswers: scored.correctAnswers,
+            totalQuestions: scored.totalQuestions,
+            accuracy: scored.accuracy,
+            testPoints: scored.paperScore?.testPoints ?? null,
+            maxTestPoints: scored.paperScore?.maxTestPoints ?? null,
+            scaledScore: scored.paperScore?.scaledScore ?? null,
+          }
+        : null,
     };
   }
 }

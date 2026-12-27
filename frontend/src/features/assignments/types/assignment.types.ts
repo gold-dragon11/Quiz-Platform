@@ -89,9 +89,30 @@ export interface StudentAssignment {
   mockExam: MockExamSummary | null;
   attemptsAllowed: number;
   attemptsUsed: number;
+  scoredAttempt: ScoredAttempt;
   status: AssignmentStatus;
-  /** True when the completed work landed after the deadline. */
+  /** True when the attempt that counts landed after the deadline. */
   late: boolean;
+  /** The attempt that counts; null until the work is in. */
+  result: StudentAssignmentResult | null;
+}
+
+/** What a finished attempt came to, whoever is reading it. */
+export interface AssignmentMark {
+  correctAnswers: number;
+  totalQuestions: number;
+  /** Percent. */
+  accuracy: number;
+  /** Test points of a mock; null for ordinary homework. */
+  testPoints: number | null;
+  maxTestPoints: number | null;
+  /** The 100–200 score; null below the threshold or for ordinary homework. */
+  scaledScore: number | null;
+}
+
+/** The student's own mark, with the session whose review can be reopened. */
+export interface StudentAssignmentResult extends AssignmentMark {
+  sessionId: string;
 }
 
 /**

@@ -9,13 +9,8 @@ import { formatPercent, formatShortDate, pluralUk } from '@/shared/utils/format'
 import { QuestionBreakdown } from '@/features/assignments/components/QuestionBreakdown';
 import { SubmissionList } from '@/features/assignments/components/SubmissionList';
 import { useSubmissions, useTeacherAssignment } from '@/features/assignments/hooks/use-assignments';
+import { SCORED_LABEL } from '@/features/assignments/scored-label';
 import type { TeacherAssignment } from '@/features/assignments/types/assignment.types';
-
-const SCORED_LABEL: Record<string, string> = {
-  FIRST: 'зараховується перша спроба',
-  LAST: 'зараховується остання спроба',
-  BEST: 'зараховується найкраща спроба',
-};
 
 /**
  * `/teacher/assignments/:assignmentId` (RequireTeacher) — how the work went.

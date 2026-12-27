@@ -131,7 +131,7 @@ export const DEMO_TIMELINE: DemoStep[] = [
     subject: 'mathematics',
     daysAgo: 8,
     accuracy: 0.72,
-    minutes: 128,
+    minutes: 57,
   },
   {
     kind: 'practice',
@@ -152,7 +152,7 @@ export const DEMO_TIMELINE: DemoStep[] = [
     subject: 'history-of-ukraine',
     daysAgo: 4,
     accuracy: 0.6,
-    minutes: 104,
+    minutes: 48,
   },
   { kind: 'review', daysAgo: 4, accuracy: 0.75, count: 15 },
   {

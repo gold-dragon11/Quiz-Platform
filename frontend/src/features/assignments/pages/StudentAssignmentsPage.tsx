@@ -5,6 +5,7 @@ import { EmptyState } from '@/shared/ui/EmptyState';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { Skeleton } from '@/shared/ui/Skeleton';
 import { formatShortDate, pluralUk } from '@/shared/utils/format';
+import { Mark } from '@/features/assignments/components/Mark';
 import { useStudentAssignments } from '@/features/assignments/hooks/use-assignments';
 import type { AssignmentStatus, StudentAssignment } from '@/features/assignments/types/assignment.types';
 
@@ -86,24 +87,23 @@ function AssignmentRow({ assignment }: { assignment: StudentAssignment }): React
               ? `пробний НМТ, ${assignment.mockExam.taskCount} ${pluralUk(assignment.mockExam.taskCount, 'завдання', 'завдання', 'завдань')}`
               : `${assignment.questionCount} ${pluralUk(assignment.questionCount, 'питання', 'питання', 'питань')}`}
             , до {formatShortDate(assignment.dueAt)}
+            {assignment.result && (
+              <span className="text-success">, здано{assignment.late && ' із запізненням'}</span>
+            )}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p
-            className={`text-xs ${
-              assignment.status === 'OVERDUE'
-                ? 'text-warning'
-                : assignment.status === 'SUBMITTED'
-                  ? 'text-success'
-                  : wants
-                    ? 'text-primary'
-                    : 'text-text-muted'
-            }`}
-          >
-            {STATUS_LABEL[assignment.status]}
-          </p>
-          {assignment.status === 'SUBMITTED' && assignment.late && (
-            <p className="text-text-muted mt-1 text-xs">із запізненням</p>
+          {/* Work that is in ends on its mark, the way the teacher's list does. */}
+          {assignment.result ? (
+            <Mark mark={assignment.result} />
+          ) : (
+            <p
+              className={`text-xs ${
+                assignment.status === 'OVERDUE' ? 'text-warning' : wants ? 'text-primary' : 'text-text-muted'
+              }`}
+            >
+              {STATUS_LABEL[assignment.status]}
+            </p>
           )}
         </div>
       </Link>

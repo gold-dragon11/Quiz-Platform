@@ -381,6 +381,29 @@ describe('Scheduled jobs (e2e)', () => {
       expect(stats.totalQuizzes).toBeGreaterThan(0);
     });
 
+    it('ends when its clock did, not when the sweep found it', async () => {
+      const startedAt = ago(5 * 60 * 60 * 1000);
+      const expiresAt = new Date(startedAt.getTime() + 60 * 60 * 1000);
+      const before = await prisma.statistics.findUnique({ where: { userId } });
+      const sessionId = await createSession({ startedAt, expiresAt });
+
+      await sweep().expect(200);
+
+      const row = await prisma.quizSession.findUniqueOrThrow({
+        where: { id: sessionId },
+        select: { completedAt: true, durationSeconds: true },
+      });
+      expect(row.completedAt).toEqual(expiresAt);
+      expect(row.durationSeconds).toBe(60 * 60);
+      const after = await prisma.statistics.findUniqueOrThrow({
+        where: { userId },
+      });
+      expect(
+        after.totalLearningTimeSeconds -
+          (before?.totalLearningTimeSeconds ?? 0),
+      ).toBe(60 * 60);
+    });
+
     it('is not left running before its clock ends', async () => {
       const sessionId = await createSession({
         startedAt: ago(60 * 1000),

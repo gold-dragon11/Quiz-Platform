@@ -39,6 +39,20 @@ export type AssignmentRow = Prisma.AssignmentGetPayload<{
  * leave an assignment nobody was given or one with no questions — both of which
  * look like a product bug to a teacher standing in front of a class.
  */
+/** One finished run of one student at one assignment. */
+export interface StudentRun {
+  sessionId: string;
+  completedAt: Date;
+  correctAnswers: number;
+  totalQuestions: number;
+  accuracy: number;
+  paperScore: {
+    testPoints: number;
+    maxTestPoints: number;
+    scaledScore: number | null;
+  } | null;
+}
+
 @Injectable()
 export class AssignmentsRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -134,13 +148,14 @@ export class AssignmentsRepository {
   }
 
   /**
-   * Completed sessions per assignment for one student. Used both for the
-   * attempt count and for the deadline comparison that marks work late.
+   * One student's completed runs per assignment, oldest first: how many
+   * attempts are spent, whether the first beat the deadline, and which run
+   * holds the mark.
    */
-  async completedSessions(
+  async completedRuns(
     assignmentIds: string[],
     studentId: string,
-  ): Promise<Map<string, { attempts: number; firstCompletedAt: Date }>> {
+  ): Promise<Map<string, StudentRun[]>> {
     if (assignmentIds.length === 0) {
       return new Map();
     }
@@ -151,27 +166,45 @@ export class AssignmentsRepository {
         userId: studentId,
         status: QuizStatus.COMPLETED,
       },
-      select: { assignmentId: true, completedAt: true },
+      select: {
+        id: true,
+        assignmentId: true,
+        completedAt: true,
+        result: {
+          select: {
+            correctAnswers: true,
+            totalQuestions: true,
+            accuracy: true,
+            // An assignment sits one subject, so a mock has one paper score.
+            paperScores: {
+              select: {
+                testPoints: true,
+                maxTestPoints: true,
+                scaledScore: true,
+              },
+              take: 1,
+            },
+          },
+        },
+      },
       orderBy: { completedAt: 'asc' },
     });
 
-    const byAssignment = new Map<
-      string,
-      { attempts: number; firstCompletedAt: Date }
-    >();
+    const byAssignment = new Map<string, StudentRun[]>();
     for (const row of rows) {
-      if (!row.assignmentId || !row.completedAt) {
+      if (!row.assignmentId || !row.completedAt || !row.result) {
         continue;
       }
-      const existing = byAssignment.get(row.assignmentId);
-      if (existing) {
-        existing.attempts += 1;
-      } else {
-        byAssignment.set(row.assignmentId, {
-          attempts: 1,
-          firstCompletedAt: row.completedAt,
-        });
-      }
+      const runs = byAssignment.get(row.assignmentId) ?? [];
+      runs.push({
+        sessionId: row.id,
+        completedAt: row.completedAt,
+        correctAnswers: row.result.correctAnswers,
+        totalQuestions: row.result.totalQuestions,
+        accuracy: Number(row.result.accuracy),
+        paperScore: row.result.paperScores[0] ?? null,
+      });
+      byAssignment.set(row.assignmentId, runs);
     }
     return byAssignment;
   }

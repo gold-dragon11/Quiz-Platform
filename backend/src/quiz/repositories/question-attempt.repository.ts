@@ -64,4 +64,13 @@ export class QuestionAttemptRepository {
       },
     });
   }
+
+  /** When each answer of a session was given, for the time it took. */
+  async findAnswerTimes(sessionId: string): Promise<Date[]> {
+    const rows = await this.prisma.questionAttempt.findMany({
+      where: { quizSessionId: sessionId },
+      select: { answeredAt: true },
+    });
+    return rows.map((row) => row.answeredAt);
+  }
 }
