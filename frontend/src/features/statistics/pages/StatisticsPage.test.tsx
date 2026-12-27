@@ -133,6 +133,37 @@ describe('StatisticsPage', () => {
     expect(await screen.findByText(/пробний НМТ 155, до того 148/)).toBeInTheDocument();
   });
 
+  it('leads from a finished test back to its review', async () => {
+    signedIn();
+    server.use(
+      http.get(api('/statistics/recent'), () =>
+        HttpResponse.json({
+          items: [
+            {
+              sessionId: 's-42',
+              subjectId: 's-math',
+              subjectName: 'Математика',
+              topicId: 't-1',
+              topicName: 'Похідна',
+              score: '80.00',
+              accuracy: '80.00',
+              completedAt: '2026-10-20T10:00:00.000Z',
+            },
+          ],
+          page: 1,
+          pageSize: 10,
+          totalItems: 1,
+          totalPages: 1,
+        }),
+      ),
+      account('USER'),
+      ...learnerData().filter((handler) => !String(handler.info.path).endsWith('/statistics/recent')),
+    );
+    open();
+
+    expect(await screen.findByRole('link', { name: /Похідна/ })).toHaveAttribute('href', '/quiz/s-42/result');
+  });
+
   it('gives a teacher the teaching view instead of a learner’s progress', async () => {
     signedIn();
     server.use(

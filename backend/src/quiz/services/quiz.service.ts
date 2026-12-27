@@ -49,6 +49,7 @@ import {
   SessionQuestionRecord,
 } from '../repositories/quiz-session.repository';
 import { ResultRepository } from '../repositories/result.repository';
+import { endOfSession, workedSeconds } from '../session-duration';
 import {
   MockExamAttempt,
   MockExamBlockView,
@@ -1627,11 +1628,17 @@ export class QuizService {
   private async finalize(
     session: QuizSessionRecord,
   ): Promise<QuizResultSummary | null> {
-    const completedAt = new Date();
-    const durationSeconds = Math.max(
-      0,
-      Math.floor((completedAt.getTime() - session.startedAt.getTime()) / 1000),
-    );
+    // The clock ends a timed session, not the sweep that finds it hours later:
+    // stamped with the sweep's time, work handed in on time could read as late.
+    const completedAt = endOfSession(session, new Date());
+    const durationSeconds = workedSeconds({
+      startedAt: session.startedAt,
+      endedAt: completedAt,
+      answeredAt:
+        session.timerEnabled || session.duelId
+          ? undefined
+          : await this.questionAttemptRepository.findAnswerTimes(session.id),
+    });
     // The paper and the session's questions are fixed from the moment the
     // session exists, so they are read before the transaction opens: every
     // round trip inside it counts against Prisma's transaction limit.

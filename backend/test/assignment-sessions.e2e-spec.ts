@@ -387,6 +387,77 @@ describe('Assignment sessions (e2e)', () => {
         .expect(409);
     });
 
+    it('gives the student the mark and the way back to its review', async () => {
+      const group = await groupIn(mathsId);
+      const assignment = await issue(group, mathsQuestionIds.slice(0, 2), {
+        attemptsAllowed: 2,
+        scoredAttempt: 'FIRST',
+      });
+      const detail = async () =>
+        (
+          await request(app.getHttpServer())
+            .get(`/api/v1/assignments/${assignment}`)
+            .set('Authorization', `Bearer ${student}`)
+            .expect(200)
+        ).body as {
+          scoredAttempt: string;
+          result: { sessionId: string; totalQuestions: number } | null;
+        };
+      expect((await detail()).result).toBeNull();
+
+      const first = await startAssignment(assignment);
+      await completeSession(first.sessionId);
+      const second = await startAssignment(assignment);
+      await completeSession(second.sessionId);
+
+      // The teacher counts the first attempt, so that is the one shown.
+      const { result, scoredAttempt } = await detail();
+      expect(scoredAttempt).toBe('FIRST');
+      expect(result?.sessionId).toBe(first.sessionId);
+      expect(result?.totalQuestions).toBe(2);
+      await request(app.getHttpServer())
+        .get(`/api/v1/quiz/${first.sessionId}/result`)
+        .set('Authorization', `Bearer ${student}`)
+        .expect(200);
+    });
+
+    it('calls the work late by the attempt that counts, to both sides', async () => {
+      const group = await groupIn(mathsId);
+      const assignment = await issue(group, mathsQuestionIds.slice(0, 2), {
+        attemptsAllowed: 2,
+        scoredAttempt: 'LAST',
+      });
+      const first = await startAssignment(assignment);
+      await completeSession(first.sessionId);
+      const second = await startAssignment(assignment);
+      await completeSession(second.sessionId);
+      // In on time at first, then sat again after the deadline.
+      const now = Date.now();
+      await prisma.assignment.update({
+        where: { id: assignment },
+        data: { dueAt: new Date(now - 60_000) },
+      });
+      await prisma.quizSession.update({
+        where: { id: first.sessionId },
+        data: { completedAt: new Date(now - 120_000) },
+      });
+
+      const mine = await request(app.getHttpServer())
+        .get(`/api/v1/assignments/${assignment}`)
+        .set('Authorization', `Bearer ${student}`)
+        .expect(200);
+      const theirs = await request(app.getHttpServer())
+        .get(`/api/v1/teacher/assignments/${assignment}/submissions`)
+        .set('Authorization', `Bearer ${teacher}`)
+        .expect(200);
+
+      const row = (theirs.body as { score: { late: boolean } | null }[]).find(
+        (submission) => submission.score,
+      );
+      expect(row?.score?.late).toBe(true);
+      expect((mine.body as { late: boolean }).late).toBe(true);
+    });
+
     it('allows a second attempt when the teacher permitted one', async () => {
       const group = await groupIn(mathsId);
       const assignment = await issue(group, mathsQuestionIds.slice(0, 2), {

@@ -55,7 +55,28 @@ export interface StudentAssignment {
   mockExam: MockExamSummary | null;
   attemptsAllowed: number;
   attemptsUsed: number;
+  /** Which attempt becomes the mark. */
+  scoredAttempt: ScoredAttempt;
   status: AssignmentStatus;
-  /** True when the completed work landed after the deadline. */
+  /** True when the attempt that counts landed after the deadline. */
   late: boolean;
+  /**
+   * The attempt that counts, and the session whose review the student can open
+   * again (GET /quiz/:sessionId/result); null until the work is in.
+   */
+  result: StudentAssignmentResult | null;
+}
+
+/** The mark as the student sees it: the same run their teacher sees. */
+export interface StudentAssignmentResult {
+  sessionId: string;
+  correctAnswers: number;
+  totalQuestions: number;
+  /** Percent, as the result page counts it. */
+  accuracy: number;
+  /** Test points of a mock; null for ordinary homework. */
+  testPoints: number | null;
+  maxTestPoints: number | null;
+  /** The 100–200 score; null below the threshold or for ordinary homework. */
+  scaledScore: number | null;
 }

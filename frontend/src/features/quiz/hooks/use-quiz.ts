@@ -114,6 +114,8 @@ export function useCompleteQuiz(sessionId: string) {
       void queryClient.invalidateQueries({ queryKey: ['statistics'] });
       // The test moved the mistake ladder: what is due today has changed.
       void queryClient.invalidateQueries({ queryKey: ['mistake-review'] });
+      // If it was homework, it is in now, with a mark and a review to open.
+      void queryClient.invalidateQueries({ queryKey: ['assignments', 'student'] });
       // The session just left ACTIVE — drop the stale "continue" card/banner.
       void queryClient.invalidateQueries({ queryKey: QUIZ_QUERY_KEYS.active });
     },

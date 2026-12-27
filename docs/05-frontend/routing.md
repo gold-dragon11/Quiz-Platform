@@ -78,7 +78,7 @@ Authenticated routes require a valid access token.
 | `/duels/:duelId` | One duel — invitation, paper, wait, or result |
 | `/groups` | The learner's groups; joining by invite code |
 | `/assignments` | Homework across every group |
-| `/assignments/:assignmentId` | One piece of homework — what it is, and starting it |
+| `/assignments/:assignmentId` | One piece of homework — what it is, starting it, and once it is in, the mark and the way back to its review |
 | `/topics/:topicId/material` | Learning material for one topic |
 | `/statistics` | Learning statistics |
 | `/profile` | User profile |

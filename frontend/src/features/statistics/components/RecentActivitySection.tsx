@@ -1,3 +1,5 @@
+import { generatePath, Link } from 'react-router-dom';
+import { ROUTES } from '@/shared/constants/routes';
 import { Skeleton } from '@/shared/ui/Skeleton';
 import { formatPercent, formatShortDate } from '@/shared/utils/format';
 import { useRecentActivity } from '@/features/statistics/hooks/use-statistics';
@@ -10,7 +12,8 @@ import type { RecentActivityItem } from '@/features/statistics/types/statistics.
  * Already a list of rows before, but wrapped in a bordered, shadowed panel —
  * the panel repeated a grouping the hairlines already carried. Each row now
  * ends on how the session went, its share of right answers; the XP it used
- * to end on is gone (decision 46).
+ * to end on is gone (decision 46). The row opens that test's review: this
+ * list is the only place a finished test can be found again.
  *
  * `score` is not shown. The backend writes it as `score: accuracy` — one value
  * stored in two `Decimal(5,2)` columns — so the old row printed the same
@@ -47,17 +50,22 @@ export function RecentActivitySection(): React.JSX.Element {
 
 function ActivityRow({ item }: { item: RecentActivityItem }): React.JSX.Element {
   return (
-    <li className="flex items-baseline justify-between gap-6 py-4">
-      <div className="min-w-0">
-        <p className="text-text-primary truncate text-sm">
-          {item.topicName ?? item.subjectName}
-          {item.topicName && <span className="text-text-muted">, {item.subjectName}</span>}
+    <li>
+      <Link
+        to={generatePath(ROUTES.quizResult, { sessionId: item.sessionId })}
+        className="hover:bg-surface-elevated flex items-baseline justify-between gap-6 py-4 pr-2 transition-colors"
+      >
+        <div className="min-w-0">
+          <p className="text-text-primary truncate text-sm">
+            {item.topicName ?? item.subjectName}
+            {item.topicName && <span className="text-text-muted">, {item.subjectName}</span>}
+          </p>
+          <p className="text-text-muted mt-1 text-xs">{formatShortDate(item.completedAt)}</p>
+        </div>
+        <p className="text-text-secondary font-display shrink-0 text-base lining-nums">
+          {formatPercent(item.accuracy)}
         </p>
-        <p className="text-text-muted mt-1 text-xs">{formatShortDate(item.completedAt)}</p>
-      </div>
-      <p className="text-text-secondary font-display shrink-0 text-base lining-nums">
-        {formatPercent(item.accuracy)}
-      </p>
+      </Link>
     </li>
   );
 }

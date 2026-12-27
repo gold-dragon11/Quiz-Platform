@@ -67,7 +67,7 @@ Result (N)
 | incorrectAnswers | Integer | Yes | Total incorrect answers |
 | totalXP | Integer | Yes | Total earned XP |
 | averageAccuracy | Decimal | Yes | Average quiz accuracy |
-| totalLearningTimeSeconds | Integer | Yes | Total learning time |
+| totalLearningTimeSeconds | Integer | Yes | Total learning time: the sum of session durations as docs/02-domain/quiz-session.md §4 counts them |
 | currentStreak | Integer | Yes | Current learning streak (future) |
 | longestStreak | Integer | Yes | Longest learning streak (future) |
 | updatedAt | DateTime | Yes | Last update timestamp |
