@@ -184,7 +184,7 @@ takes about a minute locally.
 
 ```bash
 cd backend  && npm test          # 97 unit tests
-cd backend  && npm run test:e2e  # 931 tests, 44 suites — needs a migrated, seeded database
+cd backend  && npm run test:e2e  # 933 tests, 44 suites — needs a migrated, seeded database
 cd frontend && npm test          # 179 component tests (jsdom, API mocked with MSW)
 ```
 

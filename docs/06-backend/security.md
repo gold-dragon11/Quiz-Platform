@@ -74,6 +74,13 @@ Refresh Tokens follow these rules:
 
 Plain Refresh Tokens are never stored in the database.
 
+The hash is SHA-256, not the Argon2 of §4. Argon2 makes each guess expensive,
+which protects a password a person chose; a refresh token is a JWT signed with
+a secret of at least 32 characters, and there is nothing to guess. Verifying
+the old hash and writing the new one cost about three seconds on a small
+instance, on every page load and every login. Sessions opened under Argon2 are
+still accepted and move to SHA-256 at their next refresh.
+
 ---
 
 # 6. Authorization

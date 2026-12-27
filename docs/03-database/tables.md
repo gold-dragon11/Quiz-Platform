@@ -151,7 +151,7 @@ Stores refresh-token sessions.
 Responsibilities:
 
 - one row per authenticated session;
-- Argon2 hash of the refresh token (the plaintext token is never stored);
+- SHA-256 hash of the refresh token (the plaintext token is never stored; docs/06-backend/security.md §5);
 - expiration time;
 - revocation state (rotation, logout, reuse detection).
 
