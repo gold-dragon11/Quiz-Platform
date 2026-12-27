@@ -43,6 +43,10 @@ import { AuthRepository } from '../repositories/auth.repository';
 import { CurrentUserResponse } from '../types/current-user-response.type';
 import { TokenPair } from '../types/token-pair.type';
 import { PasswordUtil } from '../utils/password.util';
+import {
+  hashRefreshToken,
+  matchesRefreshTokenHash,
+} from '../utils/refresh-token-hash';
 
 /** Prisma error code raised when a unique constraint is violated. */
 const UNIQUE_CONSTRAINT_VIOLATION = 'P2002';
@@ -306,10 +310,10 @@ export class AuthService implements OnModuleInit {
       throw new UnauthorizedException();
     }
 
-    // The stored Argon2 hash must match the presented token — a database leak
+    // The stored hash must match the presented token — a database leak
     // alone can never produce a usable refresh token
     // (docs/06-backend/security.md §5).
-    const tokenMatchesStoredHash = await this.passwordUtil.verifyPassword(
+    const tokenMatchesStoredHash = await this.matchesStoredToken(
       session.tokenHash,
       refreshToken,
     );
@@ -359,7 +363,7 @@ export class AuthService implements OnModuleInit {
       return;
     }
 
-    const tokenMatchesStoredHash = await this.passwordUtil.verifyPassword(
+    const tokenMatchesStoredHash = await this.matchesStoredToken(
       session.tokenHash,
       refreshToken,
     );
@@ -467,12 +471,29 @@ export class AuthService implements OnModuleInit {
   }
 
   /**
+   * Compares a refresh token with its stored hash. Sessions opened before
+   * SHA-256 replaced Argon2 here still carry an Argon2 hash; they are honoured
+   * and move to the new one at their next refresh, so nobody is signed out.
+   * The branch can go once every such session has expired (JWT_REFRESH_EXPIRES_IN
+   * after the release).
+   */
+  private async matchesStoredToken(
+    storedHash: string,
+    refreshToken: string,
+  ): Promise<boolean> {
+    if (storedHash.startsWith('$argon2')) {
+      return this.passwordUtil.verifyPassword(storedHash, refreshToken);
+    }
+    return matchesRefreshTokenHash(storedHash, refreshToken);
+  }
+
+  /**
    * Signs the access and refresh tokens and persists the refresh session.
    *
    * The refresh token is signed with its own secret and lifetime so a leaked
    * access secret can never mint refresh tokens
    * (docs/06-backend/authentication.md §7). It additionally carries a `jti`
-   * identifying its session row; access tokens never do. Only the Argon2 hash
+   * identifying its session row; access tokens never do. Only a hash
    * of the refresh token is stored (docs/06-backend/security.md §5).
    */
   private async issueTokens(user: {
@@ -504,7 +525,7 @@ export class AuthService implements OnModuleInit {
     // expire together (src/auth/session-cookie.ts).
     const { exp } = this.jwtService.decode<{ exp: number }>(refreshToken);
     const refreshExpiresAt = new Date(exp * 1000);
-    const tokenHash = await this.passwordUtil.hashPassword(refreshToken);
+    const tokenHash = hashRefreshToken(refreshToken);
 
     await this.authRepository.createRefreshTokenSession({
       id: sessionId,

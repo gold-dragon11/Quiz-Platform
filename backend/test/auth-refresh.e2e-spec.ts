@@ -7,6 +7,7 @@ import cookieParser from 'cookie-parser';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { AppModule } from './../src/app.module';
+import { PasswordUtil } from './../src/auth/utils/password.util';
 import { REFRESH_COOKIE } from './../src/auth/session-cookie';
 import { AppConfig } from './../src/config/configuration';
 import { PrismaService } from './../src/prisma/prisma.service';
@@ -166,9 +167,9 @@ describe('Refresh & Logout (e2e)', () => {
       expect(sessions).toHaveLength(1);
       expect(sessions[0].revokedAt).toBeNull();
       expect(sessions[0].expiresAt.getTime()).toBeGreaterThan(Date.now());
-      // Argon2 hash only — never the token itself.
-      expect(sessions[0].tokenHash).toMatch(/^\$argon2id\$/);
-      expect(sessions[0].tokenHash).not.toBe(account.refreshToken);
+      // A hash only — never the token itself.
+      expect(sessions[0].tokenHash).toMatch(/^sha256:[0-9a-f]{64}$/);
+      expect(sessions[0].tokenHash).not.toContain(account.refreshToken);
     });
 
     it('links the session row to the token via the jti claim', async () => {
@@ -252,6 +253,44 @@ describe('Refresh & Logout (e2e)', () => {
 
       // New token refreshes successfully.
       await refresh(rotated, 200);
+    });
+
+    it('keeps a session opened under the old Argon2 hash, and moves it to the new one', async () => {
+      const account = await createLoggedInAccount();
+      const { jti } = jwt.decode(account.refreshToken) as jwt.JwtPayload;
+      await prisma.refreshToken.update({
+        where: { id: jti },
+        data: {
+          tokenHash: await app
+            .get(PasswordUtil)
+            .hashPassword(account.refreshToken),
+        },
+      });
+
+      const rotated = sessionToken(await refresh(account.refreshToken, 200));
+
+      const next = jwt.decode(rotated) as jwt.JwtPayload;
+      const session = await prisma.refreshToken.findUnique({
+        where: { id: next.jti },
+      });
+      expect(session?.tokenHash).toMatch(/^sha256:/);
+      await refresh(rotated, 200);
+    });
+
+    it('rejects a token that does not match the stored hash', async () => {
+      const account = await createLoggedInAccount();
+      const { jti } = jwt.decode(account.refreshToken) as jwt.JwtPayload;
+
+      // Signed with the right secret for the right session, yet not the token
+      // that was issued: only the stored hash tells them apart.
+      const lookalike = jwt.sign(
+        { sub: account.userId, email: account.email, role: 'ADMIN', jti },
+        refreshSecret,
+        { expiresIn: '7d' },
+      );
+
+      await refresh(lookalike, 401);
+      await refresh(account.refreshToken, 200);
     });
 
     it('rejects an unknown or malformed token with 401', async () => {
