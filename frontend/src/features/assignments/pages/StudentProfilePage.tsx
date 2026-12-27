@@ -119,15 +119,17 @@ function SelfStudySection({ summary }: { summary: SelfStudySummary }): React.JSX
     <section className="mt-16">
       <h2 className="section-title">Самостійна практика</h2>
 
-      {!summary.visible ? (
-        <p className="border-border text-text-secondary mt-6 max-w-2xl border-l pl-5 text-sm">
-          Учень уже не в групі, тож його самостійна практика вам більше не видима. Результати ваших завдань
-          лишаються: вони належать роботі, а не членству.
-        </p>
-      ) : !summary.shared ? (
+      {/* Switched off first: the API hides the numbers in both cases, and a
+          learner who keeps practice private has not left the group. */}
+      {!summary.shared ? (
         <p className="border-border text-text-secondary mt-6 max-w-2xl border-l pl-5 text-sm">
           Учень вимкнув показ власної практики. Ви бачите тільки те, що він зробив за вашими завданнями, і це
           його право.
+        </p>
+      ) : !summary.visible ? (
+        <p className="border-border text-text-secondary mt-6 max-w-2xl border-l pl-5 text-sm">
+          Учень уже не в групі, тож його самостійна практика вам більше не видима. Результати ваших завдань
+          лишаються: вони належать роботі, а не членству.
         </p>
       ) : (
         <>

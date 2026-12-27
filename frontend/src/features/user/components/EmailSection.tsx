@@ -2,8 +2,8 @@ import { Checkbox } from '@/shared/ui/Checkbox';
 import { Skeleton } from '@/shared/ui/Skeleton';
 import { isApiError } from '@/shared/utils/apply-api-error';
 import { toast } from '@/stores/toast-store';
-import { useEmailSettings, useUpdateEmailSettings } from '@/features/user/hooks/use-email-settings';
-import type { EmailSettings } from '@/features/user/types/user.types';
+import { useSettingsSwitches, useUpdateSettingsSwitches } from '@/features/user/hooks/use-settings-switches';
+import type { SettingsSwitches } from '@/features/user/types/user.types';
 
 /**
  * Which emails arrive (decisions 25 and 48). Each switch says what the email
@@ -11,10 +11,10 @@ import type { EmailSettings } from '@/features/user/types/user.types';
  * mail they have never seen.
  */
 export function EmailSection(): React.JSX.Element {
-  const settings = useEmailSettings();
-  const update = useUpdateEmailSettings();
+  const settings = useSettingsSwitches();
+  const update = useUpdateSettingsSwitches();
 
-  const set = (patch: Partial<EmailSettings>, done: string): void => {
+  const set = (patch: Partial<SettingsSwitches>, done: string): void => {
     update.mutate(patch, {
       onSuccess: () => toast.success(done),
       onError: (error) => toast.error(isApiError(error) ? error.message : 'Не вдалося змінити налаштування.'),

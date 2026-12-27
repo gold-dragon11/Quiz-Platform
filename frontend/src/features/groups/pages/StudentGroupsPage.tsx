@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ROUTES } from '@/shared/constants/routes';
 import { toast } from '@/stores/toast-store';
 import { Alert } from '@/shared/ui/Alert';
 import { Button } from '@/shared/ui/Button';
@@ -177,14 +179,14 @@ function JoinedNotice({
       <p className="text-text-secondary mt-3 text-sm">
         {group.selfStudyShared ? (
           <>
-            Відтепер репетитор бачить не лише ваші домашні завдання, а й зведення вашої власної практики з
-            предмета «{group.subject.name}»: скільки тестів, яка точність, які теми даються важче. Окремих
-            відповідей він не бачить. Це можна вимкнути в налаштуваннях.
+            Репетитор бачить не лише ваші домашні завдання, а й зведення вашої власної практики з предмета «
+            {group.subject.name}» за весь час: скільки тестів, яка точність, які теми. Самих тестів і
+            відповідей він не бачить. Це можна вимкнути <SettingsLink />.
           </>
         ) : (
           <>
-            Репетитор бачитиме лише те, що ви зробите за його завданнями. Вашу власну практику ви вимкнули в
-            налаштуваннях, і вона лишається при вас.
+            Репетитор бачитиме лише те, що ви зробите за його завданнями. Показ власної практики у вас
+            вимкнено <SettingsLink />.
           </>
         )}
       </p>
@@ -192,5 +194,16 @@ function JoinedNotice({
         Зрозуміло
       </Button>
     </div>
+  );
+}
+
+function SettingsLink(): React.JSX.Element {
+  return (
+    <Link
+      to={ROUTES.settings}
+      className="text-text-primary hover:text-primary active:text-primary focus-visible:ring-focus rounded-sm underline underline-offset-4 outline-none focus-visible:ring-2"
+    >
+      в налаштуваннях
+    </Link>
   );
 }

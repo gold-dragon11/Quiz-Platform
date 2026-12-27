@@ -1,14 +1,16 @@
 import { useCurrentUser } from '@/shared/hooks/use-current-user';
 import { PageHeader } from '@/shared/ui/PageHeader';
+import { UserRole } from '@/shared/types/enums';
 import { AppearanceSection } from '@/features/user/components/AppearanceSection';
 import { ChangePasswordForm } from '@/features/user/components/ChangePasswordForm';
 import { DeleteAccountSection } from '@/features/user/components/DeleteAccountSection';
 import { EmailSection } from '@/features/user/components/EmailSection';
 import { PublicProfileSection } from '@/features/user/components/PublicProfileSection';
+import { TutorSharingSection } from '@/features/user/components/TutorSharingSection';
 
 /**
- * `/settings` (RequireAuth) — account settings: who can see the profile, which
- * emails arrive, the password, and deleting the account. The platform exposes a single
+ * `/settings` (RequireAuth) — account settings: who can see the profile and
+ * the practice, which emails arrive, the password, and deleting the account. The platform exposes a single
  * authenticated account route for these (docs/05-frontend/routing.md §5), so
  * they live here as distinct sections.
  *
@@ -51,6 +53,13 @@ export function SettingsPage(): React.JSX.Element {
       <div className="mt-20">
         <PublicProfileSection />
       </div>
+
+      {/* A teacher has no practice to share: they run groups, not join them. */}
+      {user && user.role !== UserRole.TEACHER && (
+        <div className="mt-20">
+          <TutorSharingSection />
+        </div>
+      )}
 
       <div className="mt-20">
         <EmailSection />

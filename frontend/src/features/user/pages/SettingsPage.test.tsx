@@ -13,12 +13,12 @@ import { SettingsPage } from './SettingsPage';
  * «forbidden» are worse than one sentence saying so.
  */
 
-const account = (isDemo: boolean) =>
+const account = (isDemo: boolean, role = 'USER') =>
   http.get(api('/auth/me'), () =>
     HttpResponse.json({
       id: 'u-1',
       email: isDemo ? 'demo-student@learn-ls.com' : 'learner@example.com',
-      role: 'USER',
+      role,
       accountStatus: 'ACTIVE',
       isDemo,
       profile: { displayName: 'Олена', username: 'olena', publicProfileEnabled: true },
@@ -27,9 +27,13 @@ const account = (isDemo: boolean) =>
   );
 
 /** The settings endpoint, recording what a PATCH sent. */
-const emailSettings = () => {
+const switches = () => {
   const sent: unknown[] = [];
-  let current = { assignmentEmailsEnabled: true, mistakeEmailsEnabled: false };
+  let current = {
+    assignmentEmailsEnabled: true,
+    mistakeEmailsEnabled: false,
+    shareSelfStudyWithTutors: true,
+  };
   server.use(
     http.get(api('/users/me/settings'), () => HttpResponse.json(current)),
     http.patch(api('/users/me/settings'), async ({ request }) => {
@@ -51,7 +55,7 @@ describe('SettingsPage', () => {
   it('offers an ordinary account its password, its profile and the way out', async () => {
     signedIn();
     server.use(account(false));
-    emailSettings();
+    switches();
     open();
 
     expect(await screen.findByRole('button', { name: /Змінити пароль/ })).toBeInTheDocument();
@@ -61,7 +65,7 @@ describe('SettingsPage', () => {
   it('shows which emails arrive, the mistakes one off until asked for', async () => {
     signedIn();
     server.use(account(false));
-    const sent = emailSettings();
+    const sent = switches();
     const { user } = open();
 
     const homework = await screen.findByRole('checkbox', { name: /Домашні завдання/ });
@@ -74,6 +78,32 @@ describe('SettingsPage', () => {
     expect(await screen.findByText('Нагадування про помилки увімкнено.')).toBeInTheDocument();
     expect(sent).toEqual([{ mistakeEmailsEnabled: true }]);
     expect(screen.getByRole('checkbox', { name: /Помилки чекають/ })).toBeChecked();
+  });
+
+  it('lets a learner hide their own practice from tutors, on until they do', async () => {
+    signedIn();
+    server.use(account(false));
+    const sent = switches();
+    const { user } = open();
+
+    const sharing = await screen.findByRole('checkbox', { name: /зведення моєї практики/ });
+    expect(sharing).toBeChecked();
+
+    await user.click(sharing);
+
+    expect(await screen.findByText('Репетитори більше не бачать вашої практики.')).toBeInTheDocument();
+    expect(sent).toEqual([{ shareSelfStudyWithTutors: false }]);
+    expect(screen.getByRole('checkbox', { name: /зведення моєї практики/ })).not.toBeChecked();
+  });
+
+  it('does not ask a teacher about practice they do not have', async () => {
+    signedIn();
+    server.use(account(false, 'TEACHER'));
+    switches();
+    open();
+
+    expect(await screen.findByRole('checkbox', { name: /Домашні завдання/ })).toBeInTheDocument();
+    expect(screen.queryByText('Що бачить репетитор')).not.toBeInTheDocument();
   });
 
   it('offers a demo account none of it, and says why', async () => {
