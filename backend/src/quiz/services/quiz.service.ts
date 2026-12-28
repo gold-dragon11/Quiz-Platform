@@ -84,12 +84,12 @@ const NOTHING_DUE_MESSAGE =
 const DEFAULT_REVIEW_SIZE = 10;
 /** A mock exam set as homework needs the group subject to have a paper. */
 const NO_PAPER_MESSAGE =
-  'Для цього предмета ще немає зошита НМТ — пробний як домашку видати не можна.';
+  'Для цього предмета ще немає зошита НМТ, тож пробний як домашку видати не можна.';
 const MOCK_EXAM_TOO_SHORT_MESSAGE =
   'У цьому предметі поки замало опублікованих питань для пробного тесту.';
 const MOCK_BLOCK_TOO_SHORT_MESSAGE =
   'Для цього блоку НМТ поки бракує опублікованих завдань.';
-const MOCK_TARGET_MESSAGE = 'Оберіть предмет або блок НМТ — щось одне.';
+const MOCK_TARGET_MESSAGE = 'Оберіть предмет або блок НМТ, щось одне.';
 const BLOCK_NOT_FOUND_MESSAGE = 'Такого блоку НМТ немає.';
 const ACTIVE_SESSION_EXISTS_MESSAGE =
   'Активна сесія тесту вже існує. Завершіть її, перш ніж починати нову.';
@@ -104,7 +104,7 @@ const INSUFFICIENT_AT_DIFFICULTY_MESSAGE =
 // Distinct from the message above: the pool is empty because the reader has
 // already fixed those mistakes, which is success, not a content gap.
 const INSUFFICIENT_MISTAKES_MESSAGE =
-  'Помилок для повторення вже немає — ви виправили їх усі.';
+  'Помилок для повторення вже немає, ви виправили їх усі.';
 // The NMT bank is being written topic by topic, so a reader can reasonably
 // ask for a format that has no content in this topic yet. Saying which pool
 // is empty keeps that from reading as a bug.
@@ -113,8 +113,7 @@ const INSUFFICIENT_IN_FORMAT_MESSAGE =
 const SESSION_NOT_ACTIVE_MESSAGE = 'Ця сесія тесту неактивна.';
 // A live duel is played over its socket, one question at a time; the ordinary
 // routes would hand out the questions ahead and let an answer be changed.
-const LIVE_DUEL_IN_PLAY_MESSAGE =
-  'Ця дуель іде наживо — грайте на її сторінці.';
+const LIVE_DUEL_IN_PLAY_MESSAGE = 'Ця дуель іде наживо, грайте на її сторінці.';
 const SESSION_NOT_COMPLETED_MESSAGE = 'Ця сесія тесту ще не завершена.';
 const QUESTION_NOT_IN_SESSION_MESSAGE = 'Це питання не належить до цієї сесії.';
 const QUIZ_NOT_FOUND_MESSAGE = 'Тест не знайдено.';

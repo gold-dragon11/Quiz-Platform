@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom';
+import { useDocumentTitle } from '@/shared/hooks/use-document-title';
 import { ROUTES } from '@/shared/constants/routes';
 import { Button } from '@/shared/ui/Button';
 import { Skeleton } from '@/shared/ui/Skeleton';
@@ -33,6 +34,7 @@ export function MaterialPage(): React.JSX.Element {
   const navigate = useNavigate();
   const material = useTopicMaterial(topicId);
   const isLearner = useIsLearner();
+  useDocumentTitle(material.data?.title);
 
   if (material.isPending) {
     return <MaterialSkeleton />;

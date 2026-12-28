@@ -71,10 +71,10 @@ export function buildDigest(
 function describeSplit(counts: DigestCounts): string {
   // The split only earns its parentheses when both kinds actually appeared.
   if (counts.newLearners > 0 && counts.newTeachers > 0) {
-    return ` (учнів ${counts.newLearners}, вчителів ${counts.newTeachers})`;
+    return ` (учнів ${counts.newLearners}, репетиторів ${counts.newTeachers})`;
   }
   if (counts.newTeachers > 0) {
-    return ' (вчителі)';
+    return ' (репетитори)';
   }
   return '';
 }

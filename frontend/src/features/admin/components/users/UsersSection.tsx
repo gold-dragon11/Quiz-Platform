@@ -19,14 +19,14 @@ const PAGE_SIZE = 10;
 
 const ROLE_LABEL: Record<UserRole, string> = {
   USER: 'Учень',
-  TEACHER: 'Викладач',
+  TEACHER: 'Репетитор',
   ADMIN: 'Адміністратор',
 };
 
 const ROLE_FILTER: SelectOption[] = [
   { value: '', label: 'Усі ролі' },
   { value: UserRole.USER, label: 'Учні' },
-  { value: UserRole.TEACHER, label: 'Викладачі' },
+  { value: UserRole.TEACHER, label: 'Репетитори' },
   { value: UserRole.ADMIN, label: 'Адміністратори' },
 ];
 
@@ -65,7 +65,7 @@ export function UsersSection(): React.JSX.Element {
       {
         onSuccess: () => {
           toast.success(
-            pending.role === UserRole.TEACHER ? 'Роль викладача надано.' : 'Роль викладача знято.',
+            pending.role === UserRole.TEACHER ? 'Роль репетитора надано.' : 'Роль репетитора знято.',
           );
           setPending(null);
         },
@@ -141,7 +141,7 @@ export function UsersSection(): React.JSX.Element {
 
       <ConfirmDialog
         open={pending !== null}
-        title={pending?.role === UserRole.TEACHER ? 'Надати роль викладача?' : 'Зняти роль викладача?'}
+        title={pending?.role === UserRole.TEACHER ? 'Надати роль репетитора?' : 'Зняти роль репетитора?'}
         description={
           pending?.role === UserRole.TEACHER
             ? `${pending.user.displayName ?? pending.user.email} зможе створювати групи, видавати завдання й бачити зведення успішності своїх учнів.`
@@ -191,7 +191,7 @@ function UserRow({
             onClick={() => onChangeRole({ user, role: isTeacher ? UserRole.USER : UserRole.TEACHER })}
             className="text-primary text-sm underline underline-offset-4"
           >
-            {isTeacher ? 'Зняти викладача' : 'Зробити викладачем'}
+            {isTeacher ? 'Зняти репетитора' : 'Зробити репетитором'}
           </button>
         )}
       </td>

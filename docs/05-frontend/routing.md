@@ -72,7 +72,7 @@ Authenticated routes require a valid access token.
 | `/quiz` | Quiz selection |
 | `/quiz/:sessionId` | Active quiz session |
 | `/quiz/:sessionId/result` | Quiz results |
-| `/mock-exam` | Mock exam: start a sitting, past attempts. Open to a teacher too (decision 29), as are the session and result screens it runs on; a teacher sees no attempt history and earns no XP |
+| `/mock-exam` | Mock exam: start a sitting, past attempts. Open to a teacher too (decision 29), as are the session and result screens it runs on; a teacher sees no attempt history |
 | `/mistake-review` | Mistakes due today, on the spaced-repetition ladder |
 | `/duels` | Duels: challenge somebody, and every duel you are in |
 | `/duels/:duelId` | One duel — invitation, paper, wait, or result |
@@ -224,6 +224,17 @@ Contains:
 
 - admin navigation;
 - content area.
+
+---
+
+## The Browser Tab
+
+Every route names its tab, «Статистика | L&S», through the second argument of
+`page()` in `app/router.tsx`; the landing page alone carries the site's own
+title, the same as `index.html`. A page that knows a better name, a piece of
+homework, a topic or a person, gives it with `useDocumentTitle`; `PageHeader`
+does that on its own from its heading, or from `tabTitle` where the heading
+would not make sense in a tab.
 
 ---
 

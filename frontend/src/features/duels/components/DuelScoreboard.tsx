@@ -36,7 +36,7 @@ export function DuelScoreboard({ duel, userId }: DuelScoreboardProps): React.JSX
       {outcome && (
         <p className="text-text-secondary mt-6 text-sm">
           {outcome === 'WON' && 'Ви виграли цю дуель.'}
-          {outcome === 'LOST' && `Цього разу перемога за ${playerName(them)}.`}
+          {outcome === 'LOST' && `Цього разу виграє ${playerName(them)}.`}
           {outcome === 'DRAW' && 'Нічия: однакова точність за однаковий час.'}
           {duel.forfeitedById
             ? duel.forfeitedById === userId

@@ -10,4 +10,4 @@ export const PRIVACY_CONTACT_EMAIL = 'support@learn-ls.com';
  * only together with the text: a reader compares it with the last time they
  * read the page.
  */
-export const PRIVACY_EDITION = '27 грудня 2026 року';
+export const PRIVACY_EDITION = '28 грудня 2026 року';

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useDocumentTitle } from '@/shared/hooks/use-document-title';
 import { ROUTES } from '@/shared/constants/routes';
 import { useCurrentUser } from '@/shared/hooks/use-current-user';
 import { Avatar } from '@/shared/ui/Avatar';
@@ -53,6 +54,7 @@ export function PublicProfilePage(): React.JSX.Element {
 }
 
 function ProfileView({ profile }: { profile: PublicProfile }): React.JSX.Element {
+  useDocumentTitle(profile.displayName);
   const status = useAuthStore((state) => state.status);
   const { data: me } = useCurrentUser();
   const isOwner = me?.profile?.username === profile.username;

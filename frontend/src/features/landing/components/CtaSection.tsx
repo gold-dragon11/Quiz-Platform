@@ -15,7 +15,7 @@ export function CtaSection(): React.JSX.Element {
         className={`${SECTION_CONTAINER} flex flex-col gap-10 py-[clamp(80px,9vw,128px)] min-[60rem]:flex-row min-[60rem]:items-end min-[60rem]:justify-between`}
       >
         <h2 id="cta-title" className="lp-h2 max-w-[14ch]">
-          Почни навчатися вже за хвилину.
+          Реєстрація займає хвилину.
         </h2>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
           <Link

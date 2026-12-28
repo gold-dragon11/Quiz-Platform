@@ -50,7 +50,7 @@ export function AttemptHistory({ subjectId, className = '' }: AttemptHistoryProp
     return (
       <EmptyState
         title="Пробних робіт ще не було"
-        description="Перша спроба стане точкою відліку: далі буде видно, куди рухається крива."
+        description="Після другої спроби тут буде видно, чи росте бал."
       />
     );
   }

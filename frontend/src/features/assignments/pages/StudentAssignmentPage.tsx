@@ -201,7 +201,7 @@ function markFigures(result: StudentAssignmentResult): Figure[] {
   return [
     {
       value: result.scaledScore,
-      label: 'балів за шкалою від 100 до 200',
+      label: `${pluralUk(result.scaledScore, 'бал', 'бали', 'балів')} за шкалою від 100 до 200`,
       hint: `${result.testPoints} з ${result.maxTestPoints} тестових балів`,
     },
   ];

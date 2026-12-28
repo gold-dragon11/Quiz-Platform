@@ -41,7 +41,7 @@ const ROLE_CHOICES: { value: AccountRole; label: string; subtitle: string }[] = 
   },
   {
     value: 'TEACHER',
-    label: 'Я вчитель',
+    label: 'Я вчитель або репетитор',
     subtitle: 'Групи, домашка й пробний НМТ для учнів. Спершу підтвердьте пошту.',
   },
 ];

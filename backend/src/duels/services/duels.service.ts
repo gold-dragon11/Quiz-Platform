@@ -25,7 +25,7 @@ const NOT_PENDING_MESSAGE = 'На цей виклик уже відповіли.
 const NOT_ACCEPTED_MESSAGE = 'Виклик ще не прийнято.';
 const ALREADY_PLAYED_MESSAGE = 'Ви вже пройшли цю дуель.';
 const EXPIRED_MESSAGE = 'Термін цього виклику минув.';
-const LIVE_DUEL_MESSAGE = 'Ця дуель іде наживо — грайте на її сторінці.';
+const LIVE_DUEL_MESSAGE = 'Ця дуель іде наживо, грайте на її сторінці.';
 const NOT_ENOUGH_QUESTIONS_MESSAGE =
   'Для дуелі з цієї теми бракує опублікованих питань.';
 

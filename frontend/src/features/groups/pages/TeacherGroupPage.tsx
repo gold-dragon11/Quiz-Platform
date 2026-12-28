@@ -46,7 +46,7 @@ export function TeacherGroupPage(): React.JSX.Element {
       <div className="mx-auto max-w-4xl">
         <EmptyState
           title="Групу не знайдено"
-          description="Можливо, її вже немає або вона належить іншому викладачеві."
+          description="Можливо, її вже немає або вона належить іншому репетитору."
         />
       </div>
     );

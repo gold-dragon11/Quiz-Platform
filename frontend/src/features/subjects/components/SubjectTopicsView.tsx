@@ -1,5 +1,6 @@
 import { generatePath, useNavigate } from 'react-router-dom';
 import type { UseQueryResult } from '@tanstack/react-query';
+import { useDocumentTitle } from '@/shared/hooks/use-document-title';
 import { ROUTES } from '@/shared/constants/routes';
 import { Button } from '@/shared/ui/Button';
 import { Skeleton } from '@/shared/ui/Skeleton';
@@ -40,6 +41,7 @@ export function SubjectTopicsView({
   onBack,
   onStartQuiz,
 }: SubjectTopicsViewProps): React.JSX.Element {
+  useDocumentTitle(subject.name);
   const topicCount = topics?.data?.length ?? null;
   const isLearner = useIsLearner();
 

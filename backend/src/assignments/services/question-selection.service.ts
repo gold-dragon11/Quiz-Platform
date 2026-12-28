@@ -12,11 +12,11 @@ import { ReviewService } from './review.service';
 const TOPIC_NOT_IN_SUBJECT_MESSAGE =
   'Тема не належить предмету цієї групи або не опублікована.';
 const UNUSABLE_QUESTIONS_MESSAGE =
-  'Деякі запитання не існують, не опубліковані або належать іншому предмету.';
-const NO_QUESTIONS_MESSAGE = 'Потрібно вибрати хоча б одне запитання.';
+  'Деякі питання не існують, не опубліковані або належать іншому предмету.';
+const NO_QUESTIONS_MESSAGE = 'Потрібно вибрати хоча б одне питання.';
 const NO_MISTAKES_YET_MESSAGE =
   'Група ще не має результатів, щоб визначити слабкі теми. Спершу видайте звичайне завдання.';
-const TOO_MANY_MESSAGE = `Максимум ${MAX_QUESTIONS_PER_ASSIGNMENT} запитань на одне завдання.`;
+const TOO_MANY_MESSAGE = `Максимум ${MAX_QUESTIONS_PER_ASSIGNMENT} питань на одне завдання.`;
 
 /** How many of the group's weakest topics the MISTAKES pool spans. */
 const WEAK_TOPICS_DRAWN_FROM = 3;
@@ -129,7 +129,7 @@ export class QuestionSelectionService {
 
     if (picked.length < count) {
       throw new BadRequestException(
-        `Замало запитань у слабких темах: потрібно ${count}, доступно ${picked.length}.`,
+        `Замало питань у слабких темах: потрібно ${count}, доступно ${picked.length}.`,
       );
     }
     return picked;
@@ -237,7 +237,7 @@ export class QuestionSelectionService {
   private sample(pool: string[], count: number, requested: number): string[] {
     if (pool.length < count) {
       throw new BadRequestException(
-        `Замало запитань: потрібно ${requested}, доступно ${pool.length}.`,
+        `Замало питань: потрібно ${requested}, доступно ${pool.length}.`,
       );
     }
 

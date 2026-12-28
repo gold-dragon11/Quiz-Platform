@@ -38,7 +38,7 @@ export function AssignmentReviewPage(): React.JSX.Element {
       <div className="mx-auto max-w-4xl">
         <EmptyState
           title="Завдання не знайдено"
-          description="Можливо, його немає або воно належить іншому викладачеві."
+          description="Можливо, його немає або воно належить іншому репетитору."
         />
       </div>
     );
@@ -120,7 +120,7 @@ function ReviewDetail({ assignment }: { assignment: TeacherAssignment }): React.
       </section>
 
       <section className="mt-16">
-        <h2 className="section-title">На чому посипалися</h2>
+        <h2 className="section-title">Де помилялися найчастіше</h2>
         <p className="text-text-secondary mt-4 max-w-2xl text-sm">
           Питання впорядковані від найгіршого. Це список того, що варто розібрати наступного разу, і саме з
           нього складається робота в режимі «за помилками групи».

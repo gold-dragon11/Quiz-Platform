@@ -7,7 +7,7 @@ import { OwnerAlertChannel } from './owner-alert.channel';
 /** How each role reads in a message, rather than as a schema enum. */
 const ROLE_LABEL: Record<UserRole, string> = {
   [UserRole.USER]: 'учень',
-  [UserRole.TEACHER]: 'вчитель',
+  [UserRole.TEACHER]: 'репетитор',
   [UserRole.ADMIN]: 'адмін',
 };
 

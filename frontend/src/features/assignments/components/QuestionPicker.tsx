@@ -18,9 +18,9 @@ interface QuestionPickerProps {
 }
 
 const DIFFICULTY_LABEL: Record<string, string> = {
-  BEGINNER: 'Початковий',
-  INTERMEDIATE: 'Середній',
-  ADVANCED: 'Високий',
+  BEGINNER: 'Легке',
+  INTERMEDIATE: 'Середнє',
+  ADVANCED: 'Складне',
 };
 
 /**

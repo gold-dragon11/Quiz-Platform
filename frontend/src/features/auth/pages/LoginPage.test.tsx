@@ -32,7 +32,7 @@ describe('LoginPage', () => {
     const { user } = renderScreen(<LoginPage />, { path: '/login', route: '/login?demo=teacher' });
 
     expect(screen.getByLabelText('Електронна пошта')).toHaveValue('demo-teacher@learn-ls.com');
-    expect(screen.getByText(/Демо-акаунт вчителя/)).toBeInTheDocument();
+    expect(screen.getByText(/Демо-акаунт репетитора/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Увійти' }));
 
     await waitFor(() =>

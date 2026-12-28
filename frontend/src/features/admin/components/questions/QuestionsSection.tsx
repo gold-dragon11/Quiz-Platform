@@ -31,9 +31,9 @@ const TYPE_LABEL: Record<QuestionType, string> = {
   [QuestionType.NUMERIC]: 'Числова відповідь',
 };
 const DIFFICULTY_LABEL: Record<Difficulty, string> = {
-  [Difficulty.BEGINNER]: 'Початковий',
-  [Difficulty.INTERMEDIATE]: 'Середній',
-  [Difficulty.ADVANCED]: 'Високий',
+  [Difficulty.BEGINNER]: 'Легке',
+  [Difficulty.INTERMEDIATE]: 'Середнє',
+  [Difficulty.ADVANCED]: 'Складне',
 };
 
 const FORMAT_FILTER_OPTIONS: SelectOption[] = [
@@ -210,7 +210,7 @@ export function QuestionsSection(): React.JSX.Element {
                   <th className="px-4 py-3 font-medium">Заголовок</th>
                   <th className="px-4 py-3 font-medium">Тема</th>
                   <th className="px-4 py-3 font-medium">Тип</th>
-                  <th className="px-4 py-3 font-medium">Рівень</th>
+                  <th className="px-4 py-3 font-medium">Складність</th>
                   <th className="px-4 py-3 font-medium">Статус</th>
                   <th className="px-4 py-3 text-right font-medium">Дії</th>
                 </tr>
