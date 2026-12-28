@@ -302,15 +302,15 @@ use it: the live data is on Neon, and `DATABASE_URL` is set by hand on the
 Render service.
 
 The live API service was not created from the blueprint either. It was made by
-hand in the dashboard, and differs from the file in three ways that matter:
+hand in the dashboard, and differs from the file in two ways that matter:
 
 | | Blueprint | Live service (checked 26.12.2026) |
 | --- | --- | --- |
 | Name | `quix-api` | `ls-backend` |
 | Region | `ohio`, next to the database | `oregon` — every query crosses the continent (§17.6) |
-| Health check | `/ping` | `/health`: change it under Settings → Health Checks once `/ping` is live (§17.4) |
 
-Without a health check Render cannot tell a container that boots but never
+Its health check is `/ping`, as in the file, set by hand under Settings →
+Health Checks (§17.4). Without one Render cannot tell a container that boots but never
 answers from a healthy one, and switches traffic to it anyway. The region
 cannot be changed on an existing Render service; moving next to the database
 means a new service and pointing `api.learn-ls.com` at it.
