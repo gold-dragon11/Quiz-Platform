@@ -29,8 +29,8 @@ review, a class with homework to check. Sit tests and set homework freely: the
 demo is rebuilt from scratch every night, and changing its password or profile
 is switched off.
 
-The API runs on a free instance that sleeps when idle, so the first request
-after a quiet spell can take up to a minute.
+The API is kept awake from 07:00 to midnight Kyiv time. Outside those hours it
+sleeps when idle, and the first request can take up to a minute.
 
 ---
 
