@@ -23,9 +23,9 @@ export default defineConfig({
       // A cached shell must not be able to serve a page whose files are gone.
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'L&S — підготовка до НМТ',
+        name: 'L&S: підготовка до НМТ',
         short_name: 'L&S',
-        description: 'Тести, пробні НМТ, робота над помилками й дуелі — з поясненням до кожної відповіді.',
+        description: 'Тести, пробні НМТ, повторення помилок і дуелі. До кожної відповіді є пояснення.',
         lang: 'uk',
         // The product, not the poster: whoever installed this already knows
         // what the landing page had to say.

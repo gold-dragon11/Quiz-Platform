@@ -59,12 +59,12 @@ describe('LandingPage', () => {
     const heads = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
     expect(heads).toEqual([
       'Тест, розбір, повторення.',
-      'Помилка повертається, доки її не виправиш.',
+      'Помилка повертається, доки її не виправите.',
       'Пробний НМТ на годиннику іспиту.',
       'Ті самі питання. Точніший перемагає.',
-      'Видно, хто здав і де група посипалася.',
+      'Видно, хто здав і де група помилилася.',
       'Коротко про бал, банк і репетитора.',
-      'Почни навчатися вже за хвилину.',
+      'Реєстрація займає хвилину.',
     ]);
   });
 
@@ -108,9 +108,9 @@ describe('LandingPage', () => {
     open();
 
     expect(
-      screen.getAllByRole('link', { name: /Створити акаунт вчителя|Акаунт вчителя/ })[0],
+      screen.getAllByRole('link', { name: /Створити акаунт репетитора|Акаунт репетитора/ })[0],
     ).toHaveAttribute('href', '/register?as=teacher');
-    expect(screen.getAllByRole('link', { name: 'Демо вчителя' })[0]).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Демо репетитора' })[0]).toHaveAttribute(
       'href',
       '/login?demo=teacher',
     );

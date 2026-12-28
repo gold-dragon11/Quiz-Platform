@@ -33,7 +33,7 @@ export function TutorsSection(): React.JSX.Element {
       >
         <div className="min-w-0">
           <h2 id="tutors-title" className="lp-h2">
-            Видно, хто здав і де група посипалася.
+            Видно, хто здав і де група помилилася.
           </h2>
           <p className="text-text-secondary mt-6 max-w-[38ch] text-lg leading-relaxed">
             Група за кодом запрошення, домашка з теми, за помилками групи або пробний НМТ з одним варіантом на
@@ -44,10 +44,10 @@ export function TutorsSection(): React.JSX.Element {
               to={`${ROUTES.register}?as=teacher`}
               className={buttonClassName({ variant: 'secondary', size: 'lg' })}
             >
-              Створити акаунт вчителя
+              Створити акаунт репетитора
             </Link>
             <Link to={demoLoginPath('teacher')} className="lp-link">
-              Демо вчителя
+              Демо репетитора
             </Link>
           </div>
         </div>

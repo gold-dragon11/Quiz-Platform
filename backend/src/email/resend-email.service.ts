@@ -3,11 +3,17 @@ import { ConfigService } from '@nestjs/config';
 import { Resend } from 'resend';
 import { AppConfig } from '../config/configuration';
 import {
+  assignmentDueSoonEmail,
+  assignmentIssuedEmail,
+  EmailMessage,
+  mistakesWaitingEmail,
+  passwordResetEmail,
+  verificationEmail,
+} from './email-messages';
+import {
   AssignmentEmailContext,
   EmailService,
   MistakesEmailContext,
-  mistakesLabel,
-  waitVerb,
 } from './email.service';
 
 /**
@@ -41,105 +47,49 @@ export class ResendEmailService extends EmailService {
     recipient: string,
     verificationUrl: string,
   ): Promise<void> {
-    await this.send(
-      recipient,
-      'Підтвердження електронної пошти — L&S',
-      `<p>Вітаємо в L&amp;S! Підтвердьте свою електронну адресу, щоб активувати акаунт.</p>
-       <p><a href="${verificationUrl}">Підтвердити пошту</a></p>
-       <p>Або скопіюйте це посилання у браузер: ${verificationUrl}</p>`,
-      `Вітаємо в L&S! Підтвердьте свою електронну адресу, щоб активувати акаунт: ${verificationUrl}`,
-    );
+    await this.send(recipient, verificationEmail(verificationUrl));
   }
 
   async sendPasswordResetEmail(
     recipient: string,
     resetUrl: string,
   ): Promise<void> {
-    await this.send(
-      recipient,
-      'Відновлення пароля — L&S',
-      `<p>Ми отримали запит на зміну вашого пароля.</p>
-       <p><a href="${resetUrl}">Змінити пароль</a></p>
-       <p>Або скопіюйте це посилання у браузер: ${resetUrl}</p>
-       <p>Якщо ви цього не робили, просто проігноруйте цей лист.</p>`,
-      `Зміна пароля: ${resetUrl}\n\nЯкщо ви цього не робили, просто проігноруйте цей лист.`,
-    );
+    await this.send(recipient, passwordResetEmail(resetUrl));
   }
 
   async sendAssignmentIssuedEmail(
     recipient: string,
     assignment: AssignmentEmailContext,
   ): Promise<void> {
-    const from = assignment.teacherName
-      ? ` від ${escapeHtml(assignment.teacherName)}`
-      : '';
-    await this.send(
-      recipient,
-      `Нове завдання з предмета «${assignment.subjectName}» — L&S`,
-      `<p>Вам задали нове завдання${from}.</p>
-       <p><strong>${escapeHtml(assignment.title)}</strong><br>
-       ${assignment.questionCount} запитань · до ${formatDeadline(assignment.dueAt)}</p>
-       <p><a href="${assignment.url}">Відкрити завдання</a></p>`,
-      `Нове завдання${assignment.teacherName ? ` від ${assignment.teacherName}` : ''}: ${assignment.title}\n` +
-        `${assignment.questionCount} запитань, до ${formatDeadline(assignment.dueAt)}\n${assignment.url}`,
-    );
+    await this.send(recipient, assignmentIssuedEmail(assignment));
   }
 
   async sendAssignmentDueSoonEmail(
     recipient: string,
     assignment: AssignmentEmailContext,
   ): Promise<void> {
-    await this.send(
-      recipient,
-      `Завтра дедлайн: «${assignment.title}» — L&S`,
-      `<p>Нагадуємо про завдання з предмета «${escapeHtml(assignment.subjectName)}».</p>
-       <p><strong>${escapeHtml(assignment.title)}</strong><br>
-       Термін — ${formatDeadline(assignment.dueAt)}</p>
-       <p><a href="${assignment.url}">Виконати зараз</a></p>
-       <p>Здати можна й пізніше — робота просто буде позначена як прострочена.</p>`,
-      `Завтра дедлайн: ${assignment.title}\n` +
-        `Термін — ${formatDeadline(assignment.dueAt)}\n${assignment.url}\n\n` +
-        'Здати можна й пізніше — робота просто буде позначена як прострочена.',
-    );
+    await this.send(recipient, assignmentDueSoonEmail(assignment));
   }
 
   async sendMistakesWaitingEmail(
     recipient: string,
     context: MistakesEmailContext,
   ): Promise<void> {
-    const count = mistakesLabel(context.due);
-    const verb = waitVerb(context.due);
-    await this.send(
-      recipient,
-      `L&S: ${count} ${verb} повторення`,
-      `<p>Сьогодні на повторення ${verb} ${count}: питання, на яких ви помилилися раніше.</p>
-       <p>Правильна відповідь переводить помилку на наступну сходинку, а після останньої вона зникає зі списку. Кілька хвилин зараз, і завтра їх буде менше.</p>
-       <p><a href="${context.reviewUrl}">Повторити помилки</a></p>
-       <p style="color:#777;font-size:12px">Ви отримали цей лист, бо увімкнули нагадування про помилки в налаштуваннях L&amp;S. Він приходить не частіше разу на день. <a href="${context.unsubscribeUrl}" style="color:#777">Вимкнути ці листи</a></p>`,
-      `Сьогодні на повторення ${verb} ${count}: питання, на яких ви помилилися раніше.
-` +
-        `Повторити: ${context.reviewUrl}
-
-` +
-        `Ви отримали цей лист, бо увімкнули нагадування про помилки в налаштуваннях L&S. Вимкнути: ${context.unsubscribeUrl}`,
+    await this.send(recipient, mistakesWaitingEmail(context), {
       // Mail clients show their own «unsubscribe» beside the sender from this.
-      { 'List-Unsubscribe': `<${context.unsubscribeUrl}>` },
-    );
+      'List-Unsubscribe': `<${context.unsubscribeUrl}>`,
+    });
   }
 
   private async send(
     to: string,
-    subject: string,
-    html: string,
-    text: string,
+    message: EmailMessage,
     headers?: Record<string, string>,
   ): Promise<void> {
     const { error } = await this.resend.emails.send({
       from: this.from,
       to,
-      subject,
-      html,
-      text,
+      ...message,
       ...(headers ? { headers } : {}),
     });
 
@@ -150,27 +100,4 @@ export class ResendEmailService extends EmailService {
       throw new Error(`Resend delivery failed: ${error.message}`);
     }
   }
-}
-
-/**
- * Titles come from teachers, so they reach this template as untrusted text.
- * Escaped rather than trusted: an apostrophe in a subject name should not be
- * able to close an attribute, and a title is not a place for markup.
- */
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-/** Kyiv time, because that is where the deadline actually falls. */
-function formatDeadline(dueAt: Date): string {
-  return new Intl.DateTimeFormat('uk-UA', {
-    dateStyle: 'long',
-    timeStyle: 'short',
-    timeZone: 'Europe/Kyiv',
-  }).format(dueAt);
 }

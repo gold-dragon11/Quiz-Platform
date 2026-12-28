@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
+import { useDocumentTitle } from '@/shared/hooks/use-document-title';
 
 interface PageHeaderProps {
   title: string;
+  /** The browser tab's name, where the heading would not make sense as one. */
+  tabTitle?: string;
   /**
    * A fact about what the page shows — a date, a deadline, the group and its
    * subject — set as a caption under the title. Never a name for the section
@@ -27,7 +30,9 @@ interface PageHeaderProps {
  * machine puts over every heading; where one carried a fact, the fact moved
  * under the title as `meta`.
  */
-export function PageHeader({ title, meta, lead }: PageHeaderProps): React.JSX.Element {
+export function PageHeader({ title, tabTitle = title, meta, lead }: PageHeaderProps): React.JSX.Element {
+  useDocumentTitle(tabTitle);
+
   return (
     <header className="border-border border-b pb-8">
       <h1 className="text-text-primary font-display text-4xl tracking-[-0.01em] lining-nums sm:text-5xl">

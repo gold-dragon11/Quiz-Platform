@@ -175,6 +175,25 @@ describe('StudentAssignmentPage', () => {
     expect(screen.getByRole('button', { name: 'Пройти ще раз' })).toBeEnabled();
   });
 
+  it('agrees the word with the score of a mock: 151 бал, not 151 балів', async () => {
+    server.use(
+      http.get(api('/assignments/a-1'), () =>
+        HttpResponse.json(
+          assignment({
+            mockExam: { taskCount: 22, minutes: 60, subjectSlug: 'mathematics' },
+            attemptsUsed: 1,
+            status: 'SUBMITTED',
+            result: mark({ testPoints: 19, maxTestPoints: 32, scaledScore: 151 }),
+          }),
+        ),
+      ),
+    );
+    openOne();
+
+    expect(await screen.findByText('151')).toBeInTheDocument();
+    expect(screen.getByText('бал за шкалою від 100 до 200')).toBeInTheDocument();
+  });
+
   it('gives a mock below the threshold its test points, not a score', async () => {
     server.use(
       http.get(api('/assignments/a-1'), () =>

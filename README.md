@@ -99,8 +99,8 @@ Taken from the demo accounts above, so everything here can be opened live.
 | --- | --- |
 | ![Dashboard](docs/media/dashboard.png) | ![A test in progress](docs/media/quiz.png) |
 | **Dashboard** — homework due and mistakes waiting, nothing else | **A test in progress** — on a clock, answers saved as they are given |
-| ![Result with review](docs/media/result.png) | ![Mock NMT result](docs/media/mock-result.png) |
-| **Result** — then every question with its explanation | **Mock NMT** — the 100–200 score and points per task |
+| ![Test result](docs/media/result.png) | ![Mock NMT result](docs/media/mock-result.png) |
+| **Result** — what comes back for review and which topic to reread, then every question with its explanation | **Mock NMT** — the 100–200 score and points per task |
 | ![Mistake review](docs/media/mistake-review.png) | ![Statistics](docs/media/statistics.png) |
 | **Mistake review** — what is due today and where the rest sit on the ladder | **Statistics** — topics mastered per subject, mistakes fixed, the mock score, and topics with unfixed mistakes first |
 | ![Homework review for a tutor](docs/media/teacher-review.png) | |
@@ -183,9 +183,9 @@ takes about a minute locally.
 ## Tests
 
 ```bash
-cd backend  && npm test          # 127 unit tests
+cd backend  && npm test          # 133 unit tests
 cd backend  && npm run test:e2e  # 936 tests, 44 suites — needs a migrated, seeded database
-cd frontend && npm test          # 183 component tests (jsdom, API mocked with MSW)
+cd frontend && npm test          # 187 component tests (jsdom, API mocked with MSW)
 ```
 
 The end-to-end suite runs against a real database and a real HTTP server: it

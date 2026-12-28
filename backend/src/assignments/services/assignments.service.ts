@@ -31,7 +31,7 @@ import { QuestionSelectionService } from './question-selection.service';
 const GROUP_NOT_FOUND_MESSAGE = 'Групу не знайдено.';
 const ASSIGNMENT_NOT_FOUND_MESSAGE = 'Завдання не знайдено.';
 const ARCHIVED_GROUP_MESSAGE =
-  'Групу заархівовано — нові завдання видавати не можна.';
+  'Групу заархівовано, нові завдання видавати не можна.';
 const NO_STUDENTS_MESSAGE =
   'У групі немає учнів. Спершу поділіться кодом запрошення.';
 const NOT_MEMBERS_MESSAGE = 'Не всі вибрані учні є в цій групі.';

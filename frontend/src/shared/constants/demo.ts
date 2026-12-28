@@ -8,7 +8,7 @@
  */
 export const DEMO_ACCOUNTS = {
   student: { email: 'demo-student@learn-ls.com', password: 'LsDemo2026!', label: 'учня' },
-  teacher: { email: 'demo-teacher@learn-ls.com', password: 'LsDemo2026!', label: 'вчителя' },
+  teacher: { email: 'demo-teacher@learn-ls.com', password: 'LsDemo2026!', label: 'репетитора' },
 } as const;
 
 export type DemoRole = keyof typeof DEMO_ACCOUNTS;

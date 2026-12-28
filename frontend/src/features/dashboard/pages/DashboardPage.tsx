@@ -37,7 +37,6 @@ export function DashboardPage(): React.JSX.Element {
     );
   }
 
-  const name = user.profile?.displayName ?? user.profile?.username ?? null;
   const isTeacher = user.role === UserRole.TEACHER;
 
   return (
@@ -50,16 +49,11 @@ export function DashboardPage(): React.JSX.Element {
           </>
         }
         title={isTeacher ? 'Ваші групи' : 'Що робити'}
-        lead={
-          isTeacher
-            ? 'Групи, які ви ведете, і що по них зараз відкрито.'
-            : // Just the greeting: the sentence that followed it («Ось усе, що
-              // чекає на вас») described the list below rather than saying
-              // anything, and the list speaks for itself.
-              name
-              ? `Вітаю, ${name}.`
-              : undefined
-        }
+        tabTitle="Головна"
+        // Nothing for a learner: a greeting by the full name in the nominative
+        // («Вітаю, Олена Коваленко») read like a form letter, and the list
+        // below speaks for itself.
+        lead={isTeacher ? 'Групи, які ви ведете, і що по них зараз відкрито.' : undefined}
       />
 
       {/* No rule of its own: the page header already ends in one, and two

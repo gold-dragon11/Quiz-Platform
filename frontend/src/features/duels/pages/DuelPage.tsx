@@ -79,7 +79,7 @@ function DuelDetail({ duel, userId }: { duel: DuelView; userId: string }): React
 
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader meta={paper} title={`Дуель з ${playerName(them)}`} />
+      <PageHeader meta={paper} title={`Дуель: ${playerName(them)}`} />
 
       <ActiveQuizBanner className="mt-8" />
 

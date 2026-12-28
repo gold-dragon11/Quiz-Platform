@@ -36,7 +36,7 @@ export function MistakeLadderSection(): React.JSX.Element {
       <div className={SECTION_CONTAINER}>
         <div className="grid gap-8 min-[60rem]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[60rem]:items-end">
           <h2 id="ladder-title" className="lp-h2">
-            Помилка повертається, доки її не виправиш.
+            Помилка повертається, доки її не виправите.
           </h2>
           <p className="text-text-secondary max-w-[44ch] text-lg leading-relaxed">
             Неправильна відповідь ставить питання на першу сходинку. Правильна піднімає на наступну, а нова

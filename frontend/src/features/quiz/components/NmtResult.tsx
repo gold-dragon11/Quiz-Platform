@@ -46,7 +46,7 @@ export function NmtResult({
           </p>
           <p className="text-text-secondary mt-4 text-sm">
             {passed
-              ? 'балів за шкалою від 100 до 200'
+              ? `${pluralUk(nmt.scaledScore ?? 0, 'бал', 'бали', 'балів')} за шкалою від 100 до 200`
               : `тестових ${pluralUk(nmt.testPoints, 'бал', 'бали', 'балів')}, поріг не подолано, потрібно щонайменше ${nmt.threshold}`}
           </p>
         </div>

@@ -15,7 +15,7 @@ const USER_NOT_FOUND_MESSAGE = 'Користувача не знайдено.';
 const ADMIN_UNTOUCHABLE_MESSAGE =
   'Роль адміністратора змінюється не тут. Це робиться там, де розгорнуто платформу.';
 const DELETED_ACCOUNT_MESSAGE =
-  'Обліковий запис видалено — роль змінювати нема кому.';
+  'Обліковий запис видалено, роль змінювати нема кому.';
 
 /**
  * A page of the administrator's user directory, in the pagination envelope

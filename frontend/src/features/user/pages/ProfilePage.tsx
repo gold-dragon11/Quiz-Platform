@@ -291,7 +291,7 @@ function EditProfileSection({
         <h2 className="section-title">Про себе</h2>
         <p className={`mt-4 max-w-xl text-sm ${bio ? 'text-text-secondary' : 'text-text-muted'}`}>
           {bio ??
-            'Ви ще нічого про себе не написали. Опис бачать викладачі у ваших групах і всі, хто відкриє ваш публічний профіль.'}
+            'Ви ще нічого про себе не написали. Опис бачать репетитори у ваших групах і всі, хто відкриє ваш публічний профіль.'}
         </p>
         {readOnly ? (
           <p className="text-text-muted mt-6 text-sm">
@@ -317,7 +317,7 @@ function EditProfileSection({
         {errors.root && <Alert variant="error">{errors.root.message}</Alert>}
         <Input
           label="Імʼя"
-          helperText="Так вас називає застосунок; його бачать викладачі у групах і всі на публічному профілі."
+          helperText="Так вас називає застосунок; його бачать репетитори у групах і всі на публічному профілі."
           error={errors.displayName?.message}
           {...register('displayName')}
         />

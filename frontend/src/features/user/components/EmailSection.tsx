@@ -40,7 +40,7 @@ export function EmailSection(): React.JSX.Element {
           <Checkbox
             label={
               <>
-                <span className="text-text-primary">Домашні завдання.</span> Коли вчитель задає роботу і за
+                <span className="text-text-primary">Домашні завдання.</span> Коли репетитор задає роботу і за
                 день до дедлайну, якщо ще не здано.
               </>
             }

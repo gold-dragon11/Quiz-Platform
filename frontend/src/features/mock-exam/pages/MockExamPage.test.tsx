@@ -112,12 +112,12 @@ describe('MockExamPage', () => {
     expect(await screen.findByText('Для пробної роботи бракує опублікованих питань.')).toBeInTheDocument();
   });
 
-  it('tells a teacher the sitting earns them no XP, and shows them no attempt history', async () => {
+  it('tells a teacher the sitting stays out of their statistics, and shows them no attempt history', async () => {
     signedIn();
     server.use(user('TEACHER'), ...catalogue);
     open();
 
-    expect(await screen.findByText(/XP і рівень вам не нараховуються/)).toBeInTheDocument();
+    expect(await screen.findByText(/У вашу статистику вона не входить/)).toBeInTheDocument();
     expect(screen.queryByText('Ваші спроби')).not.toBeInTheDocument();
   });
 });

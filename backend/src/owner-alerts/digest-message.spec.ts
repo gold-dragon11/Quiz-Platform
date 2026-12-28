@@ -80,12 +80,12 @@ describe('buildDigest', () => {
     it('splits learners from teachers only when both arrived', () => {
       expect(
         buildDigest('day', counts({ newLearners: 3, newTeachers: 1 })),
-      ).toContain('Нових акаунтів: 4 (учнів 3, вчителів 1)');
+      ).toContain('Нових акаунтів: 4 (учнів 3, репетиторів 1)');
       expect(buildDigest('day', counts({ newLearners: 3 }))).toContain(
         'Нових акаунтів: 3\n',
       );
       expect(buildDigest('day', counts({ newTeachers: 2 }))).toContain(
-        'Нових акаунтів: 2 (вчителі)',
+        'Нових акаунтів: 2 (репетитори)',
       );
     });
 

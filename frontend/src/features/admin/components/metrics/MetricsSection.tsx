@@ -73,7 +73,7 @@ export function MetricsSection(): React.JSX.Element {
             promise that they did. */}
         Усього {formatNumber(totals.accounts)} {pluralUk(totals.accounts, 'акаунт', 'акаунти', 'акаунтів')}, з
         них {formatNumber(totals.learners)} {pluralUk(totals.learners, 'учень', 'учні', 'учнів')} і{' '}
-        {formatNumber(totals.teachers)} {pluralUk(totals.teachers, 'вчитель', 'вчителі', 'вчителів')}.
+        {formatNumber(totals.teachers)} {pluralUk(totals.teachers, 'репетитор', 'репетитори', 'репетиторів')}.
         Пройдено {formatNumber(totals.testsCompleted)}{' '}
         {pluralUk(totals.testsCompleted, 'тест', 'тести', 'тестів')} за весь час. Демо й видалені акаунти тут
         не рахуються.
@@ -303,7 +303,7 @@ function Subjects({ rows }: { rows: SubjectUsage[] }): React.JSX.Element {
 
 const ROLE_LABEL: Record<string, string> = {
   USER: 'учень',
-  TEACHER: 'вчитель',
+  TEACHER: 'репетитор',
   ADMIN: 'адмін',
 };
 

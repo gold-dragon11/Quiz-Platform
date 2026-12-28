@@ -68,13 +68,13 @@ function adminTab(tab: string): React.JSX.Element {
   return <Navigate to={`${ROUTES.admin}?tab=${tab}`} replace />;
 }
 
-/** Wraps an implemented feature page in the shared route transition. */
-function page(node: React.ReactNode): React.JSX.Element {
-  return <PageTransition>{node}</PageTransition>;
+/** Wraps a feature page in the shared route transition and names its tab. */
+function page(node: React.ReactNode, title?: string): React.JSX.Element {
+  return <PageTransition title={title}>{node}</PageTransition>;
 }
 
 const notFoundElement = (
-  <PageTransition>
+  <PageTransition title="Сторінку не знайдено">
     <NotFoundPage />
   </PageTransition>
 );
@@ -91,28 +91,28 @@ export const router = createBrowserRouter([
       {
         element: <PublicLayout />,
         children: [
-          { path: ROUTES.verifyEmail, element: page(<VerifyEmailPage />) },
+          { path: ROUTES.verifyEmail, element: page(<VerifyEmailPage />, 'Підтвердження пошти') },
           // Open to everyone, signed in or not: the owner shares the link.
-          { path: ROUTES.publicProfile, element: page(<PublicProfilePage />) },
+          { path: ROUTES.publicProfile, element: page(<PublicProfilePage />, 'Профіль') },
           // Open to everyone: a store reviewer, a parent, a person who cannot sign in.
-          { path: ROUTES.privacy, element: page(<PrivacyPage />) },
-          { path: ROUTES.deleteAccount, element: page(<DeleteAccountInfoPage />) },
+          { path: ROUTES.privacy, element: page(<PrivacyPage />, 'Політика приватності') },
+          { path: ROUTES.deleteAccount, element: page(<DeleteAccountInfoPage />, 'Видалення акаунта') },
           // The link at the bottom of the mistakes email; works signed out.
-          { path: ROUTES.unsubscribe, element: page(<UnsubscribePage />) },
+          { path: ROUTES.unsubscribe, element: page(<UnsubscribePage />, 'Листи про помилки') },
 
           // Guest-only routes (redirect authenticated users away)
           {
             element: <RequireGuest />,
             children: [
-              { path: ROUTES.login, element: page(<LoginPage />) },
-              { path: ROUTES.register, element: page(<RegisterPage />) },
+              { path: ROUTES.login, element: page(<LoginPage />, 'Вхід') },
+              { path: ROUTES.register, element: page(<RegisterPage />, 'Реєстрація') },
               {
                 path: ROUTES.forgotPassword,
-                element: page(<ForgotPasswordPage />),
+                element: page(<ForgotPasswordPage />, 'Відновлення пароля'),
               },
               {
                 path: ROUTES.resetPassword,
-                element: page(<ResetPasswordPage />),
+                element: page(<ResetPasswordPage />, 'Новий пароль'),
               },
             ],
           },
@@ -136,15 +136,15 @@ export const router = createBrowserRouter([
                 element: <MainLayout />,
                 children: [
                   // Open to every signed-in role.
-                  { path: ROUTES.dashboard, element: page(<DashboardPage />) },
-                  { path: ROUTES.subjects, element: page(<SubjectsBrowserPage />) },
+                  { path: ROUTES.dashboard, element: page(<DashboardPage />, 'Головна') },
+                  { path: ROUTES.subjects, element: page(<SubjectsBrowserPage />, 'Предмети') },
                   {
                     path: ROUTES.topicMaterial,
-                    element: page(<MaterialPage />),
+                    element: page(<MaterialPage />, 'Конспект'),
                   },
-                  { path: ROUTES.statistics, element: page(<StatisticsPage />) },
-                  { path: ROUTES.profile, element: page(<ProfilePage />) },
-                  { path: ROUTES.settings, element: page(<SettingsPage />) },
+                  { path: ROUTES.statistics, element: page(<StatisticsPage />, 'Статистика') },
+                  { path: ROUTES.profile, element: page(<ProfilePage />, 'Профіль') },
+                  { path: ROUTES.settings, element: page(<SettingsPage />, 'Налаштування') },
 
                   // Sitting a test. The navigation has always hidden these from a
                   // teacher; until now the routes themselves were still served, so
@@ -153,14 +153,14 @@ export const router = createBrowserRouter([
                   {
                     element: <RequireLearner />,
                     children: [
-                      { path: ROUTES.quiz, element: page(<QuizStartPage />) },
+                      { path: ROUTES.quiz, element: page(<QuizStartPage />, 'Тест') },
                       {
                         path: ROUTES.mistakeReview,
-                        element: page(<MistakeReviewPage />),
+                        element: page(<MistakeReviewPage />, 'Повторення помилок'),
                       },
-                      { path: ROUTES.duels, element: page(<DuelsPage />) },
-                      { path: ROUTES.duel, element: page(<DuelPage />) },
-                      { path: ROUTES.liveDuel, element: page(<LiveDuelPage />) },
+                      { path: ROUTES.duels, element: page(<DuelsPage />, 'Дуелі') },
+                      { path: ROUTES.duel, element: page(<DuelPage />, 'Дуель') },
+                      { path: ROUTES.liveDuel, element: page(<LiveDuelPage />, 'Дуель наживо') },
                     ],
                   },
 
@@ -172,13 +172,13 @@ export const router = createBrowserRouter([
                     children: [
                       {
                         path: ROUTES.quizSession,
-                        element: page(<QuizSessionPage />),
+                        element: page(<QuizSessionPage />, 'Тест триває'),
                       },
                       {
                         path: ROUTES.quizResult,
-                        element: page(<QuizResultPage />),
+                        element: page(<QuizResultPage />, 'Результат'),
                       },
-                      { path: ROUTES.mockExam, element: page(<MockExamPage />) },
+                      { path: ROUTES.mockExam, element: page(<MockExamPage />, 'Пробний НМТ') },
                     ],
                   },
 
@@ -188,9 +188,15 @@ export const router = createBrowserRouter([
                   {
                     element: <RequireRole role={UserRole.USER} />,
                     children: [
-                      { path: ROUTES.groups, element: page(<StudentGroupsPage />) },
-                      { path: ROUTES.assignments, element: page(<StudentAssignmentsPage />) },
-                      { path: ROUTES.assignment, element: page(<StudentAssignmentPage />) },
+                      { path: ROUTES.groups, element: page(<StudentGroupsPage />, 'Мої групи') },
+                      {
+                        path: ROUTES.assignments,
+                        element: page(<StudentAssignmentsPage />, 'Домашні завдання'),
+                      },
+                      {
+                        path: ROUTES.assignment,
+                        element: page(<StudentAssignmentPage />, 'Домашнє завдання'),
+                      },
                     ],
                   },
 
@@ -205,20 +211,20 @@ export const router = createBrowserRouter([
                   {
                     element: <RequireTeacher />,
                     children: [
-                      { path: ROUTES.teacherGroups, element: page(<TeacherGroupsPage />) },
-                      { path: ROUTES.teacherQuestions, element: page(<QuestionBankPage />) },
-                      { path: ROUTES.teacherGroup, element: page(<TeacherGroupPage />) },
+                      { path: ROUTES.teacherGroups, element: page(<TeacherGroupsPage />, 'Групи') },
+                      { path: ROUTES.teacherQuestions, element: page(<QuestionBankPage />, 'Банк питань') },
+                      { path: ROUTES.teacherGroup, element: page(<TeacherGroupPage />, 'Група') },
                       {
                         path: ROUTES.teacherAssignmentNew,
-                        element: page(<NewAssignmentPage />),
+                        element: page(<NewAssignmentPage />, 'Нове завдання'),
                       },
                       {
                         path: ROUTES.teacherAssignment,
-                        element: page(<AssignmentReviewPage />),
+                        element: page(<AssignmentReviewPage />, 'Здані роботи'),
                       },
                       {
                         path: ROUTES.teacherStudent,
-                        element: page(<StudentProfilePage />),
+                        element: page(<StudentProfilePage />, 'Учень'),
                       },
                     ],
                   },
@@ -227,7 +233,7 @@ export const router = createBrowserRouter([
                   {
                     element: <RequireAdmin />,
                     children: [
-                      { path: ROUTES.admin, element: page(<AdminPanelPage />) },
+                      { path: ROUTES.admin, element: page(<AdminPanelPage />, 'Панель') },
                       {
                         path: ROUTES.adminSubjects,
                         element: adminTab('subjects'),

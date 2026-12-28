@@ -115,7 +115,7 @@ describe('MetricsSection', () => {
     open();
 
     // 8 + 2 ≠ 13: the rest are administrators, so the sentence says «з них».
-    expect(await screen.findByText(/з них 8 учнів і 2 вчителі/)).toBeInTheDocument();
+    expect(await screen.findByText(/з них 8 учнів і 2 репетитори/)).toBeInTheDocument();
   });
 
   it('reads as quiet rather than broken when nothing has happened', async () => {

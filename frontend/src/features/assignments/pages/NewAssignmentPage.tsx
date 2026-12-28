@@ -119,7 +119,7 @@ export function NewAssignmentPage(): React.JSX.Element {
       <div className="mx-auto max-w-4xl">
         <EmptyState
           title="Групу не знайдено"
-          description="Можливо, її вже немає або вона належить іншому викладачеві."
+          description="Можливо, її вже немає або вона належить іншому репетитору."
         />
       </div>
     );
@@ -272,15 +272,15 @@ export function NewAssignmentPage(): React.JSX.Element {
                   />
                 </div>
                 <div className="grid grid-cols-3 gap-3 sm:max-w-md">
-                  <NumberField label="Початковий" value={beginner} min={0} max={50} onChange={setBeginner} />
+                  <NumberField label="Легкі" value={beginner} min={0} max={50} onChange={setBeginner} />
                   <NumberField
-                    label="Середній"
+                    label="Середні"
                     value={intermediate}
                     min={0}
                     max={50}
                     onChange={setIntermediate}
                   />
-                  <NumberField label="Високий" value={advanced} min={0} max={50} onChange={setAdvanced} />
+                  <NumberField label="Складні" value={advanced} min={0} max={50} onChange={setAdvanced} />
                 </div>
                 <p className="text-text-muted text-xs">
                   Разом {difficultyTotal} {pluralUk(difficultyTotal, 'питання', 'питання', 'питань')}

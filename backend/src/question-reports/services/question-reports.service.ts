@@ -19,7 +19,7 @@ import {
 const QUESTION_NOT_FOUND_MESSAGE = 'Запитання не знайдено.';
 const REPORT_NOT_FOUND_MESSAGE = 'Скаргу не знайдено.';
 const ALREADY_REPORTED_MESSAGE =
-  'Ви вже повідомили про це запитання. Ми розберемося.';
+  'Ви вже повідомили про це питання. Ми розберемося.';
 const ALREADY_RESOLVED_MESSAGE = 'Цю скаргу вже розглянуто.';
 
 /**

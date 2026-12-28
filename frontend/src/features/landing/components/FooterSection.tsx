@@ -17,8 +17,8 @@ const COLUMNS: { title: string; links: { label: string; to: string; external?: b
   {
     title: 'Репетиторам',
     links: [
-      { label: 'Акаунт вчителя', to: `${ROUTES.register}?as=teacher` },
-      { label: 'Демо вчителя', to: demoLoginPath('teacher') },
+      { label: 'Акаунт репетитора', to: `${ROUTES.register}?as=teacher` },
+      { label: 'Демо репетитора', to: demoLoginPath('teacher') },
     ],
   },
   {

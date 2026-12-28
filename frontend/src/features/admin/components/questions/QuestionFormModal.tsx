@@ -44,9 +44,9 @@ const FORMAT_OPTIONS: SelectOption[] = [
 ];
 const DIFFICULTY_OPTIONS: SelectOption[] = [
   { value: '', label: 'Без рівня' },
-  { value: Difficulty.BEGINNER, label: 'Початковий' },
-  { value: Difficulty.INTERMEDIATE, label: 'Середній' },
-  { value: Difficulty.ADVANCED, label: 'Високий' },
+  { value: Difficulty.BEGINNER, label: 'Легке' },
+  { value: Difficulty.INTERMEDIATE, label: 'Середнє' },
+  { value: Difficulty.ADVANCED, label: 'Складне' },
 ];
 
 interface OptionRow {
@@ -453,7 +453,7 @@ export function QuestionFormModal({
             helperText={isEdit ? 'Тип питання змінити не можна.' : undefined}
             {...register('type')}
           />
-          <Select label="Рівень" options={DIFFICULTY_OPTIONS} {...register('difficulty')} />
+          <Select label="Складність" options={DIFFICULTY_OPTIONS} {...register('difficulty')} />
         </div>
 
         <Select

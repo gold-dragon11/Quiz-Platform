@@ -22,9 +22,9 @@ import {
 const PAGE_SIZE = 10;
 
 const DIFFICULTY_LABEL: Record<Difficulty, string> = {
-  BEGINNER: 'Початковий',
-  INTERMEDIATE: 'Середній',
-  ADVANCED: 'Високий',
+  BEGINNER: 'Легке',
+  INTERMEDIATE: 'Середнє',
+  ADVANCED: 'Складне',
 };
 
 const DIFFICULTY_OPTIONS: SelectOption[] = [
@@ -211,7 +211,7 @@ function BankRow({ question }: { question: BankQuestionWithOptions }): React.JSX
                   option.isCorrect ? 'text-success' : 'text-text-muted'
                 }`}
               >
-                {option.isCorrect ? 'вірно' : ''}
+                {option.isCorrect ? 'правильно' : ''}
               </span>
               <span className={option.isCorrect ? 'text-text-primary' : 'text-text-secondary'}>
                 <MathText>{option.content}</MathText>

@@ -126,7 +126,7 @@ export function TodayList({ userId }: { userId: string }): React.JSX.Element {
       title:
         stance === 'INVITE_RECEIVED'
           ? `${playerName(theirSide(duel, userId))} викликає на дуель`
-          : `Дуель з ${playerName(theirSide(duel, userId))}: ваш хід`,
+          : `Дуель: ${playerName(theirSide(duel, userId))}, ваш хід`,
       detail: `${duel.subject.name}, ${duel.questionCount} ${pluralUk(duel.questionCount, 'питання', 'питання', 'питань')}`,
       urgency: 'soon',
     });

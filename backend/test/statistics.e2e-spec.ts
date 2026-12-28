@@ -831,7 +831,7 @@ describe('Statistics (e2e)', () => {
         .expect(409);
 
       expect((response.body as { message: string }).message).toBe(
-        'Помилок для повторення вже немає — ви виправили їх усі.',
+        'Помилок для повторення вже немає, ви виправили їх усі.',
       );
     });
 

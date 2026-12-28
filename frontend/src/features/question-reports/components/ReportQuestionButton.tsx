@@ -16,7 +16,7 @@ interface ReportQuestionButtonProps {
 const COMMENT_LIMIT = 1000;
 
 /**
- * "Щось не так із запитанням?" — the one way a learner has of telling anybody
+ * "Щось не так із питанням?" — the one way a learner has of telling anybody
  * that a key is wrong.
  *
  * Deliberately quiet: a small text button, never a coloured one. A prominent
@@ -81,7 +81,7 @@ export function ReportQuestionButton({
   }
 
   if (sent) {
-    return <p className={`text-text-muted text-xs ${className}`}>Дякуємо, ми перевіримо це запитання.</p>;
+    return <p className={`text-text-muted text-xs ${className}`}>Дякуємо, ми перевіримо це питання.</p>;
   }
 
   return (
@@ -91,7 +91,7 @@ export function ReportQuestionButton({
         onClick={() => setOpen(true)}
         className={`text-text-muted hover:text-text-secondary text-xs underline underline-offset-4 transition-colors ${className}`}
       >
-        Щось не так із запитанням?
+        Щось не так із питанням?
       </button>
 
       <Modal
